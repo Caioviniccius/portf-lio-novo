@@ -76,6 +76,7 @@ svg{display:block}
   background:radial-gradient(120% 90% at 68% 42%,#d21423 0%,var(--red-1) 30%,#a40c19 58%,var(--red-2) 100%)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(130% 100% at 60% 45%,transparent 45%,rgba(20,0,3,.55) 100%),linear-gradient(90deg,rgba(60,0,6,.35),transparent 45%)}
+.hero-shade{display:none}
 .hero-noise{position:absolute;inset:0;z-index:1;opacity:.12;mix-blend-mode:overlay;pointer-events:none}
 .hero-content{position:relative;z-index:5;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
   padding:110px var(--gutter) 170px;max-width:calc(var(--gutter) + 720px)}
@@ -153,8 +154,15 @@ svg{display:block}
   .hero h1{font-size:clamp(2.9rem,12vw,5rem);margin:20px 0 20px}
   .hero p.sub{margin-bottom:28px}
   .stage{position:relative;right:auto;top:auto;transform:none;width:min(100%,560px);margin:-4% auto 60px;align-self:center}
-  .hero-video{position:relative;right:auto;bottom:auto;width:118%;margin:-6% -9% 0;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 32%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 32%)}
+  /* corta o topo do vídeo (só fundo + vinheta escura) e encurta a transição */
+  .hero-video{position:relative;right:auto;bottom:auto;width:118%;margin:-2% -9% 0;aspect-ratio:16/8;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.3) 10%,rgba(0,0,0,.8) 22%,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.3) 10%,rgba(0,0,0,.8) 22%,#000 30%)}
+  .hero-video video{object-position:50% 100%}
+  .hero-video .steam{top:0;height:40%}
+  /* fundo escurece atrás do vídeo junto com ele (o vídeo começa claro e termina com vinheta escura) */
+  .hero-shade{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 2.2s ease;
+    background:linear-gradient(to bottom,transparent 0,transparent 44%,rgba(58,0,5,.7) 58%,rgba(48,0,4,.96) 70%)}
+  .video-mode .hero.dark .hero-shade{opacity:1}
   .video-mode .hero{min-height:auto}
 }
 @media (max-width:480px){
@@ -224,6 +232,7 @@ svg{display:block}
   <section class="hero" id="inicio">
     <svg class="hero-noise" aria-hidden="true"><filter id="hn"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#hn)"/></svg>
 
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="particles" id="particles" aria-hidden="true"></div>
 
     <div class="hero-content">
@@ -460,12 +469,16 @@ svg{display:block}
     if(pr && pr.catch) pr.catch(() => fin(false));
   });
   video.addEventListener('ended', holdVideo);
+  // escurece o fundo (mobile) quando o vídeo entra na parte escura
+  const heroEl = document.getElementById('inicio');
+  video.addEventListener('timeupdate', () => { if(video.currentTime > 2.2) heroEl.classList.add('dark'); });
 
   // modo estático (movimento reduzido): mostra o último quadro do vídeo
   if(reduce){
     document.body.classList.add('video-mode');
     video.preload = 'none';
     video.poster = 'img/hero-final.webp';
+    heroEl.classList.add('dark');
     holdVideo(); showDrops();
     return;
   }
