@@ -50,12 +50,6 @@ svg{display:block}
 .nav a:hover,.nav a.active{color:#fff}
 .nav a.active::after{transform:scaleX(1)}
 .actions{display:flex;align-items:center;gap:22px}
-.cart{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;transition:background .3s}
-.cart:hover{background:rgba(255,255,255,.08)}
-.cart svg{width:20px;height:20px}
-.cart-count{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;
-  font-size:.62rem;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.cart-count.show{transform:scale(1)}
 .burger{display:none;width:40px;height:40px;position:relative}
 .burger span{position:absolute;left:9px;right:9px;height:2px;background:var(--cream);border-radius:2px;transition:transform .35s var(--ease),opacity .3s}
 .burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
@@ -184,26 +178,17 @@ svg{display:block}
 .card-ph svg{position:absolute;width:30%;max-width:150px;stroke:rgba(245,234,217,.85);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
   filter:drop-shadow(0 0 18px rgba(232,30,43,.6))}
 .card:hover .card-ph span{transform:scale(1.08)}
-.card-body{padding:18px 22px 20px;color:var(--cream);display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body{padding:20px 22px 24px;color:var(--cream);display:flex;flex-direction:column;gap:7px;flex:1}
 .card-body h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:.01em}
 .card-body p{font-size:.8rem;color:#a39890;line-height:1.5}
-.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px}
-.price{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:#f5ead9}
-.add{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;
-  box-shadow:0 8px 20px -6px rgba(232,30,43,.8);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s}
-.add svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
-.add:hover{transform:scale(1.1) rotate(90deg);background:#f12a37}
-.add.done{background:#1f9d55;transform:scale(1.05)}
-.menu-more{margin-top:38px}
+.card-tag{font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.card-media.cover img{left:0;bottom:0;width:100%;height:100%;object-fit:cover;transform:none}
+.card:hover .card-media.cover img{transform:scale(1.05)}
+.card-media.cover::before{display:none}
+.menu-cta{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.menu-cta p{font-size:.95rem;color:#5f5650}
+.menu-cta strong{color:var(--ink);font-weight:600}
 .menu .wave-b{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,8vw,120px)}
-.cart.bump{animation:bump .5s cubic-bezier(.34,1.56,.64,1)}
-@keyframes bump{40%{transform:scale(1.25)}}
-.toast{position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;
-  background:#111;color:var(--cream);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:12px 20px 12px 14px;font-size:.82rem;
-  display:flex;align-items:center;gap:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);transition:opacity .35s,transform .45s var(--ease)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast i{width:22px;height:22px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:.75rem}
-
 @media (max-width:980px){
   .perks ul{grid-template-columns:repeat(2,1fr);row-gap:36px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;margin:34px calc(var(--gutter) * -1) 28px;padding:4px var(--gutter);scrollbar-width:none}
@@ -285,11 +270,7 @@ svg{display:block}
     <a href="#contato">Contato</a>
   </nav>
   <div class="actions">
-    <button class="cart" aria-label="Sacola de pedidos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
-    <a href="#cardapio" class="btn btn--sm">Fazer pedido <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#" data-pedeai target="_blank" rel="noopener" class="btn btn--sm">Pedir no Pede.ai <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -300,7 +281,7 @@ svg{display:block}
   <a href="#experiencia">Experiência</a>
   <a href="#sobre">Sobre</a>
   <a href="#contato">Contato</a>
-  <a href="#cardapio" class="btn">Fazer pedido <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a href="#" data-pedeai target="_blank" rel="noopener" class="btn">Pedir no Pede.ai <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 </div>
 
 <main>
@@ -318,7 +299,7 @@ svg{display:block}
         <span class="line"><span>Experiência</span></span>
       </h1>
       <p class="sub hero-anim">Ingredientes selecionados, técnicas tradicionais e um sabor que vai além do comum.</p>
-      <a href="#cardapio" class="btn hero-anim">Fazer pedido agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#cardapio" class="btn hero-anim">Ver cardápio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
 
     <div class="hero-video" id="heroVideo" aria-hidden="true">
@@ -377,10 +358,13 @@ svg{display:block}
   <section class="menu" id="cardapio">
     <span class="eyebrow reveal">Nosso cardápio</span>
     <h2 class="sec-title reveal" style="--d:.08s">Sabores<br>que impressionam</h2>
-    <p class="sec-sub reveal" style="--d:.16s">Do clássico ao autoral, cada peça é pensada para surpreender.</p>
+    <p class="sec-sub reveal" style="--d:.16s">Do clássico ao autoral, cada peça e cada combo são pensados para surpreender.</p>
     <div class="tabs reveal" style="--d:.24s" role="tablist" aria-label="Categorias do cardápio" id="tabs"></div>
     <div class="grid" id="menuGrid" aria-live="polite"></div>
-    <button class="btn menu-more reveal" id="menuMore" aria-expanded="false">Ver cardápio completo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <div class="menu-cta reveal">
+      <p>Delivery e retirada pelo app <strong>Pede.ai</strong>.</p>
+      <a href="#" data-pedeai target="_blank" rel="noopener" class="btn">Pedir no Pede.ai <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
     <svg class="wave-b" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#0A0A0A" d="M0,70 C180,40 330,34 520,58 C700,80 860,96 1040,78 C1200,62 1320,40 1440,52 L1440,120 L0,120 Z"/>
     </svg>
@@ -672,88 +656,43 @@ svg{display:block}
 })();
 </script>
 
-<div class="toast" id="toast" role="status"><i>✓</i><span></span></div>
 <script>
-/* ================= Cardápio, carrinho e revelação ao rolar ================= */
+/* ================= Cardápio (vitrine), links do Pede.ai e revelação ao rolar ================= */
 (function(){
   'use strict';
   const g = window.gsap;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ícones de linha para itens ainda sem foto
-  const IC = {
-    temaki:'<path d="M20 30 L64 112 L106 30"/><path d="M20 30 C40 14 86 14 106 30"/><path d="M28 30 C40 46 86 46 98 30"/><path d="M50 22 c4 -10 18 -10 22 0"/><path d="M78 74 L52 50"/>',
-    hot:'<path d="M64 108c-22 0-36-14-36-32 0-16 10-24 16-38 6 10 10 14 16 16-2-14 4-28 14-36 2 18 26 30 26 58 0 18-14 32-36 32Z"/><path d="M64 108c-9 0-15-7-15-15 0-9 8-14 11-22 4 7 7 8 10 9 2-4 3-8 3-11 6 6 7 14 7 24 0 9-7 15-16 15Z"/>',
-    nigiri:'<path d="M18 80c0-12 92-12 92 0s-92 12-92 0Z"/><path d="M14 72c10-20 60-34 100-14 6 4 2 14-8 14H22c-8 0-11-0-8 0Z"/><path d="M40 52l8 18M60 46l6 22M80 46l4 22"/>',
-    roll:'<ellipse cx="64" cy="50" rx="40" ry="22"/><path d="M24 50v28c0 12 80 12 80 0V50"/><ellipse cx="64" cy="50" rx="18" ry="9"/>',
-    dessert:'<circle cx="64" cy="70" r="30"/><path d="M40 52c10-22 38-22 48 0"/><path d="M52 62c4 4 20 4 24 0"/><path d="M58 30c4-6 10-6 14 0"/>',
-    drink:'<path d="M54 14h20v16c10 6 16 16 16 30v46c0 6-4 10-10 10H48c-6 0-10-4-10-10V60c0-14 6-24 16-30V14Z"/><path d="M38 66h52M38 92h52"/><path d="M98 64h16l-2 28h-12"/>'
-  };
+  // >>> Link do AKAI no app Pede.ai (troque aqui) <<<
+  const PEDEAI_URL = '#';
+  document.querySelectorAll('[data-pedeai]').forEach(a => {
+    a.href = PEDEAI_URL;
+    if(PEDEAI_URL === '#'){ a.removeAttribute('target'); a.addEventListener('click', e => e.preventDefault()); }
+  });
 
   const IMG = 'img/';
-  const DATA = [
-    {id:'destaques', label:'Destaques', items:[
-      {n:'Nigiri Salmão', d:'Salmão fresco sobre arroz temperado.', p:14.90, img:'nigiri', w:'66%'},
-      {n:'Uramaki Akai', d:'Salmão, cream cheese, cebolinha e ovas.', p:29.90, img:'uramaki', w:'40%'},
-      {n:'Joia Especial', d:'Salmão maçaricado com ovas.', p:18.90, img:'ovas', w:'52%'},
-      {n:'Temaki Salmão', d:'Salmão, cream cheese e cebolinha.', p:24.90, ph:'手巻', ic:'temaki'},
-    ]},
-    {id:'temakis', label:'Temakis', items:[
-      {n:'Temaki Salmão', d:'Salmão, cream cheese e cebolinha.', p:24.90, ph:'手巻', ic:'temaki'},
-      {n:'Temaki Hot Philadelphia', d:'Empanado, salmão, cream cheese e tarê.', p:26.90, ph:'手巻', ic:'temaki'},
-      {n:'Temaki Atum', d:'Atum fresco, cebolinha e gergelim.', p:28.90, ph:'手巻', ic:'temaki'},
-      {n:'Temaki Skin', d:'Pele de salmão crocante, cream cheese e tarê.', p:22.90, ph:'手巻', ic:'temaki'},
-    ]},
-    {id:'uramakis', label:'Uramakis', items:[
-      {n:'Uramaki Akai', d:'Salmão, cream cheese, cebolinha e ovas.', p:29.90, img:'uramaki', w:'40%'},
-      {n:'Uramaki Philadelphia', d:'Salmão, cream cheese e gergelim.', p:27.90, img:'maki', w:'44%'},
-      {n:'Uramaki Skin', d:'Pele de salmão crocante, cebolinha e tarê.', p:25.90, ph:'裏巻', ic:'roll'},
-      {n:'Uramaki Ebi', d:'Camarão empanado, cream cheese e maionese de sriracha.', p:31.90, ph:'裏巻', ic:'roll'},
-    ]},
-    {id:'hots', label:'Hots', items:[
-      {n:'Hot Philadelphia', d:'Empanado crocante com salmão e cream cheese.', p:24.90, ph:'揚', ic:'hot'},
-      {n:'Hot Akai', d:'Salmão maçaricado, cream cheese, tarê e ovas.', p:27.90, ph:'揚', ic:'hot'},
-      {n:'Hot Skin', d:'Pele de salmão, cebolinha e tarê.', p:22.90, ph:'揚', ic:'hot'},
-      {n:'Hot Banana', d:'Banana, canela e leite condensado.', p:19.90, ph:'揚', ic:'hot'},
-    ]},
-    {id:'nigiris', label:'Nigiris', items:[
-      {n:'Nigiri Salmão', d:'Salmão fresco sobre arroz temperado.', p:14.90, img:'nigiri', w:'66%'},
-      {n:'Nigiri Maçaricado', d:'Salmão maçaricado com toque de tarê.', p:16.90, img:'nigiri', w:'66%'},
-      {n:'Nigiri Atum', d:'Atum fresco sobre arroz temperado.', p:17.90, ph:'握り', ic:'nigiri'},
-      {n:'Nigiri Skin', d:'Pele de salmão crocante e cebolinha.', p:13.90, ph:'握り', ic:'nigiri'},
-    ]},
-    {id:'joias', label:'Joias', items:[
-      {n:'Joia Especial', d:'Salmão maçaricado com ovas.', p:18.90, img:'ovas', w:'52%'},
-      {n:'Joia Rosa', d:'Rosa de salmão com cream cheese e gergelim.', p:21.90, img:'rosa-salmao', w:'50%'},
-      {n:'Joia Akai', d:'Salmão, ovas e raspas de limão siciliano.', p:22.90, img:'ovas', w:'52%'},
-      {n:'Joia Skin', d:'Pele crocante, cream cheese e tarê.', p:15.90, ph:'宝石', ic:'roll'},
-    ]},
-    {id:'combinados', label:'Combinados', items:[
-      {n:'Combinado Akai — 20 peças', d:'Nigiris, uramakis, rosa e sashimi de salmão.', p:89.90, img:'travessa', w:'88%'},
-      {n:'Combinado Casal — 40 peças', d:'Seleção do chef para compartilhar.', p:159.90, img:'travessa', w:'88%'},
-      {n:'Sashimi Salmão — 15 fatias', d:'Cortes frescos de salmão.', p:54.90, img:'salmao-file', w:'38%'},
-      {n:'Combo Rolls — 16 peças', d:'Uramakis e hossomakis variados.', p:64.90, img:'maki', w:'44%'},
-    ]},
-    {id:'sobremesas', label:'Sobremesas', items:[
-      {n:'Mochi', d:'Bolinho de arroz recheado com sorvete.', p:16.90, ph:'甘', ic:'dessert'},
-      {n:'Harumaki de Nutella', d:'Rolinho crocante com Nutella e banana.', p:19.90, ph:'甘', ic:'dessert'},
-      {n:'Tempurá de Sorvete', d:'Sorvete de creme empanado, calda de frutas vermelhas.', p:22.90, ph:'甘', ic:'dessert'},
-      {n:'Dorayaki', d:'Panquecas japonesas com doce de feijão azuki.', p:17.90, ph:'甘', ic:'dessert'},
-    ]},
-    {id:'bebidas', label:'Bebidas', items:[
-      {n:'Saquê Quente', d:'Dose tradicional servida aquecida.', p:24.90, ph:'酒', ic:'drink'},
-      {n:'Chá Verde Gelado', d:'Feito na casa, levemente adoçado.', p:9.90, ph:'茶', ic:'drink'},
-      {n:'Ramune', d:'Refrigerante japonês com bolinha de vidro.', p:14.90, ph:'飲', ic:'drink'},
-      {n:'Soda Italiana de Lichia', d:'Xarope de lichia, água com gás e gelo.', p:13.90, ph:'飲', ic:'drink'},
-    ]},
+  const PECAS = [
+    {n:'Nigiri Salmão', d:'Salmão fresco sobre arroz temperado.', img:'nigiri', w:'66%'},
+    {n:'Uramaki Akai', d:'Salmão, cream cheese, cebolinha e ovas.', img:'uramaki', w:'40%'},
+    {n:'Joia Especial', d:'Salmão maçaricado coberto de ovas.', img:'ovas', w:'52%'},
+    {n:'Hossomaki Philadelphia', d:'Salmão e cream cheese envoltos em alga.', img:'maki', w:'44%'},
+    {n:'Rosa de Salmão', d:'Lâminas de salmão montadas em flor.', img:'rosa-salmao', w:'50%'},
+    {n:'Sashimi de Salmão', d:'Cortes frescos, servidos ao natural.', img:'salmao-file', w:'38%'},
+  ].map(i => Object.assign(i, {tag:'Peça'}));
+  const COMBOS = [
+    {n:'Combinado Akai', d:'Nigiris, uramakis, rosa e sashimi de salmão.', img:'travessa', w:'88%', tag:'Combo · 20 peças'},
+    {n:'Barca Akai', d:'Seleção do chef com rolls, nigiris, ovas e sashimi.', img:'hero-final', cover:true, tag:'Combo · 40 peças'},
+  ];
+  const CATS = [
+    {id:'todos', label:'Todos', items:[...PECAS, ...COMBOS]},
+    {id:'pecas', label:'Peças', items:PECAS},
+    {id:'combos', label:'Combos', items:COMBOS},
   ];
 
-  const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
   const tabsEl = document.getElementById('tabs');
   const grid = document.getElementById('menuGrid');
-  const moreBtn = document.getElementById('menuMore');
 
-  DATA.forEach((c, i) => {
+  CATS.forEach((c, i) => {
     const b = document.createElement('button');
     b.className = 'tab' + (i === 0 ? ' active' : '');
     b.textContent = c.label;
@@ -763,29 +702,17 @@ svg{display:block}
     tabsEl.appendChild(b);
   });
 
-  function cardHTML(it){
-    const media = it.img
-      ? `<img src="${IMG + it.img}.webp" alt="${it.n}" loading="lazy" style="--w:${it.w}">`
-      : `<div class="card-ph" aria-hidden="true"><span>${it.ph}</span><svg viewBox="0 0 128 128">${IC[it.ic]}</svg></div>`;
-    return `<article class="card"><div class="card-media">${media}</div>
-      <div class="card-body"><h3>${it.n}</h3><p>${it.d}</p>
-      <div class="card-foot"><span class="price">${brl(it.p)}</span>
-      <button class="add" data-name="${it.n}" aria-label="Adicionar ${it.n} à sacola"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
-  }
+  const cardHTML = it => `<article class="card"><div class="card-media${it.cover ? ' cover' : ''}">
+      <img src="${IMG + it.img}.webp" alt="${it.n}" loading="lazy" style="--w:${it.w || '60%'}"></div>
+      <div class="card-body"><span class="card-tag">${it.tag}</span><h3>${it.n}</h3><p>${it.d}</p></div></article>`;
 
-  let current = 'destaques', showAll = false, busy = false;
-  const itemsFor = () => showAll
-    ? DATA.filter(c => c.id !== 'destaques').flatMap(c => c.items)
-    : DATA.find(c => c.id === current).items;
-
+  let current = 'todos', busy = false;
   function paint(animate){
-    const html = itemsFor().map(cardHTML).join('');
+    const html = CATS.find(c => c.id === current).items.map(cardHTML).join('');
     if(!animate || !g || reduce){ grid.innerHTML = html; return; }
     busy = true;
-    const old = grid.children;
     grid.style.minHeight = grid.offsetHeight + 'px';   // evita "pulo" da página durante a troca
-    g.to(old, {opacity:0, y:16, duration:.22, stagger:.03, ease:'power2.in', onComplete(){
-      grid.style.minHeight = '';
+    g.to(grid.children, {opacity:0, y:16, duration:.22, stagger:.03, ease:'power2.in', onComplete(){
       grid.innerHTML = html;
       g.fromTo(grid.children, {opacity:0, y:34, scale:.97}, {opacity:1, y:0, scale:1, duration:.6, stagger:.07, ease:'power3.out',
         clearProps:'transform,opacity', onComplete(){ busy = false; }});
@@ -796,46 +723,11 @@ svg{display:block}
 
   tabsEl.addEventListener('click', e => {
     const b = e.target.closest('.tab');
-    if(!b || busy || (b.dataset.id === current && !showAll)) return;
-    current = b.dataset.id; showAll = false;
+    if(!b || busy || b.dataset.id === current) return;
+    current = b.dataset.id;
     tabsEl.querySelectorAll('.tab').forEach(t => { const on = t === b; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
     tabsEl.scrollTo({left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth)/2, behavior:'smooth'});
-    setMore();
     paint(true);
-  });
-
-  function setMore(){
-    moreBtn.setAttribute('aria-expanded', showAll);
-    moreBtn.firstChild.textContent = showAll ? 'Ver menos ' : 'Ver cardápio completo ';
-    moreBtn.querySelector('svg').innerHTML = showAll ? '<path d="M5 12h14"/>' : '<path d="M12 5v14M5 12h14"/>';
-  }
-  moreBtn.addEventListener('click', () => {
-    if(busy) return;
-    showAll = !showAll;
-    tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', !showAll && t.dataset.id === current));
-    setMore();
-    paint(true);
-    if(!showAll) document.getElementById('cardapio').scrollIntoView({behavior:'smooth'});
-  });
-
-  /* ---- sacola ---- */
-  let count = 0, toastT;
-  const countEl = document.getElementById('cartCount');
-  const cartBtn = document.querySelector('.cart');
-  const toast = document.getElementById('toast');
-  grid.addEventListener('click', e => {
-    const b = e.target.closest('.add');
-    if(!b) return;
-    count++;
-    countEl.textContent = count;
-    countEl.classList.add('show');
-    cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
-    b.classList.add('done');
-    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-    setTimeout(() => { b.classList.remove('done'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; }, 1100);
-    toast.querySelector('span').textContent = `${b.dataset.name} adicionado à sacola`;
-    toast.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2200);
   });
 
   /* ---- revelar ao rolar ---- */
@@ -844,7 +736,7 @@ svg{display:block}
   }), {threshold:.15, rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // cards do cardápio entram em stagger na primeira vez que a grade aparece
+  // cards entram em stagger na primeira vez que a grade aparece
   if(g && !reduce){
     g.set(grid.children, {opacity:0, y:40});
     const gio = new IntersectionObserver(es => { if(es[0].isIntersecting){
