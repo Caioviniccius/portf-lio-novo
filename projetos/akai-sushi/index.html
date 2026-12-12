@@ -98,6 +98,17 @@ svg{display:block}
 .rimlight{position:absolute;left:12%;right:12%;top:40%;height:40%;border-radius:50%;z-index:0;
   background:radial-gradient(closest-side,rgba(255,70,60,.35),transparent);filter:blur(20px);opacity:0}
 
+/* vídeo do hero */
+.hero-video{position:absolute;z-index:3;right:-3vw;bottom:clamp(24px,4vw,64px);width:min(64vw,1160px);aspect-ratio:16/9;pointer-events:none;display:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.7) 24%,#000 36%),linear-gradient(to bottom,transparent 0,rgba(0,0,0,.2) 12%,rgba(0,0,0,.65) 26%,#000 40%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.7) 24%,#000 36%),linear-gradient(to bottom,transparent 0,rgba(0,0,0,.2) 12%,rgba(0,0,0,.65) 26%,#000 40%);mask-composite:intersect}
+.hero-video video{width:100%;height:100%;object-fit:cover;display:block;transform-origin:55% 70%}
+.hero-video .steam{left:22%;right:22%;top:8%;height:45%}
+.hero-video.held video{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.025) translateY(-5px)}}
+.video-mode .hero-video{display:block}
+.video-mode .stage{display:none}
+
 /* vapor */
 .steam{position:absolute;left:18%;right:18%;top:22%;height:42%;z-index:60;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
 .steam.on{opacity:1}
@@ -142,6 +153,9 @@ svg{display:block}
   .hero h1{font-size:clamp(2.9rem,12vw,5rem);margin:20px 0 20px}
   .hero p.sub{margin-bottom:28px}
   .stage{position:relative;right:auto;top:auto;transform:none;width:min(100%,560px);margin:-4% auto 60px;align-self:center}
+  .hero-video{position:relative;right:auto;bottom:auto;width:118%;margin:-6% -9% 0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 32%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 32%)}
+  .video-mode .hero{min-height:auto}
 }
 @media (max-width:480px){
   .logo{font-size:1.4rem}
@@ -150,7 +164,7 @@ svg{display:block}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .steam i,.smoke i{animation:none}
+  .steam i,.smoke i,.hero-video.held video{animation:none}
 }
 </style>
 </head>
@@ -222,6 +236,20 @@ svg{display:block}
       <a href="#cardapio" class="btn hero-anim">Fazer pedido agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
 
+    <div class="hero-video" id="heroVideo" aria-hidden="true">
+      <video id="heroVideoEl" muted playsinline preload="auto" poster="img/hero-inicio.webp" disablepictureinpicture>
+        <source src="video/hero.webm" type="video/webm">
+        <source src="video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="steam" id="videoSteam">
+        <i style="left:6%;animation-delay:0s;--dx:-14px"></i>
+        <i style="left:30%;animation-delay:-1.6s;--dx:18px"></i>
+        <i style="left:52%;animation-delay:-3s;--dx:-8px"></i>
+        <i style="left:72%;animation-delay:-4.1s;--dx:16px"></i>
+      </div>
+    </div>
+
+    <!-- alternativa: animação com as fotos recortadas (sem vídeo / autoplay bloqueado) -->
     <div class="stage" id="stage" aria-hidden="true">
       <div class="stage-inner" id="stageInner">
         <div class="smoke" id="smoke"><i style="left:10%;top:20%;width:45%;height:45%"></i><i style="left:45%;top:35%;width:50%;height:50%;animation-delay:-3s"></i><i style="left:25%;top:55%;width:40%;height:40%;animation-delay:-6s"></i></div>
@@ -312,7 +340,7 @@ svg{display:block}
 
   const platter = document.createElement('img');
   platter.className = 'platter-img';
-  platter.src = 'img/travessa.webp';
+  platter.dataset.src = 'img/travessa.webp';
   platter.alt = '';
   Object.assign(platter.style, {width:(TW*100)+'%', top:(TY0*100)+'%'});
   inner.insertBefore(platter, steamEl);
@@ -320,7 +348,7 @@ svg{display:block}
   const pieces = DEF.map(d => {
     const el = document.createElement('img');
     el.className = 'piece';
-    el.src = 'img/' + d.src + '.webp';
+    el.dataset.src = 'img/' + d.src + '.webp';
     el.alt = '';
     el.decoding = 'async';
     const [fx, fy] = at(d.t[0], d.t[1]);
@@ -407,73 +435,115 @@ svg{display:block}
   }, {rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 
-  /* ================= Animação de entrada (GSAP) ================= */
+  /* ================= Animação de entrada ================= */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const showFinal = () => {
+  const g = window.gsap;
+  const vWrap = document.getElementById('heroVideo');
+  const video = document.getElementById('heroVideoEl');
+  const vSteam = document.getElementById('videoSteam');
+  const loadPhotos = () => [platter, ...pieces.map(p => p.el)].forEach(i => { if(!i.src) i.src = i.dataset.src; });
+  const showDrops = () => drops.forEach(d => d.style.opacity = .8);
+
+  // travessa já montada (vídeo parado no último quadro)
+  const holdVideo = () => { vWrap.classList.add('held'); vSteam.classList.add('on'); };
+
+  // tenta tocar o vídeo; resolve true quando ele realmente começa
+  const tryVideo = () => new Promise(res => {
+    let done = false;
+    const fin = ok => { if(!done){ done = true; res(ok); } };
+    video.addEventListener('playing', () => fin(true), {once:true});
+    video.addEventListener('error', () => fin(false), {once:true});
+    const srcs = video.querySelectorAll('source');
+    srcs[srcs.length-1].addEventListener('error', () => fin(false), {once:true});
+    setTimeout(() => fin(false), 4000);
+    const pr = video.play();
+    if(pr && pr.catch) pr.catch(() => fin(false));
+  });
+  video.addEventListener('ended', holdVideo);
+
+  // modo estático (movimento reduzido): mostra o último quadro do vídeo
+  if(reduce){
+    document.body.classList.add('video-mode');
+    video.preload = 'none';
+    video.poster = 'img/hero-final.webp';
+    holdVideo(); showDrops();
+    return;
+  }
+
+  const showFinalPhotos = () => {
+    document.body.classList.remove('video-mode');
+    loadPhotos();
     pieces.forEach(p => { p.e = 1; p.c = 1; p.fade = 1; });
     document.body.classList.add('static');
     render();
     steamEl.classList.add('on');
-    drops.forEach(d => d.style.opacity = .8);
+    showDrops();
   };
 
-  if(!window.gsap || reduce){ showFinal(); return; }
+  document.body.classList.add('video-mode');   // mostra o 1º quadro (poster) enquanto carrega
 
-  const g = window.gsap;
-  const closeup = pieces.filter(p => p.start);
-  const normal = pieces.filter(p => !p.start);
+  if(!g){
+    tryVideo().then(ok => { if(ok){ showDrops(); } else { video.pause(); showFinalPhotos(); } });
+    return;
+  }
 
-  const soy = document.getElementById('soyPath'), soy2 = document.getElementById('soyPath2');
-  [soy, soy2].forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-
+  /* ---- texto + header (comum aos dois modos) ---- */
   g.set('.hero-anim', {opacity:0, y:26});
   g.set('.hero h1 .line > span', {yPercent:110});
   g.set(header, {opacity:0, y:-12});
 
-  g.ticker.add(render);
+  const intro = g.timeline({paused:true, delay:.1});
+  intro.to(header, {opacity:1, y:0, duration:.8, ease:'power3.out'}, .1);
+  intro.to('.hero-content .eyebrow', {opacity:1, y:0, duration:.7, ease:'power3.out'}, .35);
+  intro.to('.hero h1 .line > span', {yPercent:0, duration:1, ease:'power4.out', stagger:.14}, .5);
+  intro.to('.hero-content .sub', {opacity:1, y:0, duration:.8, ease:'power3.out'}, .95);
+  intro.to('.hero-content .btn', {opacity:1, y:0, duration:.8, ease:'power3.out'}, 1.15);
+  intro.to(drops, {opacity:.85, duration:.8, stagger:.03}, .2);
 
-  const tl = g.timeline({paused:true, delay:.15, onComplete(){
-    g.ticker.remove(render); render();
-    // vida contínua: travessa flutuando
-    g.to(inner, {y:-7, duration:2.8, ease:'sine.inOut', yoyo:true, repeat:-1});
-  }});
+  /* ---- alternativa: montagem com as fotos ---- */
+  function runPhotoIntro(){
+    document.body.classList.remove('video-mode');
+    loadPhotos();
+    const closeup = pieces.filter(p => p.start);
+    const normal = pieces.filter(p => !p.start);
+    const soy = document.getElementById('soyPath'), soy2 = document.getElementById('soyPath2');
+    [soy, soy2].forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+    measure();
+    g.ticker.add(render);
 
-  // órbita (giro desacelera enquanto as peças convergem)
-  tl.to(ORB, {spin:150, duration:2.9, ease:'power2.out'}, 0);
-  tl.to('#smoke', {opacity:1, duration:1.2}, 0);
-  // fase 1 — ingredientes entram e orbitam
-  tl.to(closeup, {e:1, duration:1.15, ease:'power3.out', stagger:.08}, 0);
-  tl.to(normal, {e:1, duration:1.0, ease:'power3.out', stagger:{each:.045, from:'random'}}, .12);
-  tl.to(soy, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}, .3);
-  tl.to(soy2, {strokeDashoffset:0, duration:.8, ease:'power2.out'}, .7);
-  tl.to(drops, {opacity:.85, duration:.8, stagger:.03}, .2);
+    const tl = g.timeline({paused:true, delay:.15, onComplete(){
+      g.ticker.remove(render); render();
+      g.to(inner, {y:-7, duration:2.8, ease:'sine.inOut', yoyo:true, repeat:-1});
+    }});
+    tl.to(ORB, {spin:150, duration:2.9, ease:'power2.out'}, 0);
+    tl.to('#smoke', {opacity:1, duration:1.2}, 0);
+    tl.to(closeup, {e:1, duration:1.15, ease:'power3.out', stagger:.08}, 0);
+    tl.to(normal, {e:1, duration:1.0, ease:'power3.out', stagger:{each:.045, from:'random'}}, .12);
+    tl.to(soy, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}, .3);
+    tl.to(soy2, {strokeDashoffset:0, duration:.8, ease:'power2.out'}, .7);
+    tl.to('#soyRing', {opacity:1, duration:.4}, .3);
+    tl.to('#soyRing', {opacity:0, scale:.85, duration:.9, ease:'power2.in', transformOrigin:'50% 50%'}, 1.4);
+    tl.fromTo('#plate', {opacity:0, y:40, scale:.86}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power3.out'}, 1.25);
+    tl.to('#rimlight', {opacity:1, duration:1.2}, 1.5);
+    tl.to(pieces, {c:1, duration:1.2, ease:'power3.inOut', stagger:{each:.05, from:'random'}}, 1.1);
+    g.set(platter, {xPercent:-50});
+    tl.fromTo(platter, {opacity:0, scale:.95, y:10}, {opacity:1, scale:1, y:0, duration:.65, ease:'power2.out'}, 2.05);
+    tl.to(pieces, {fade:1, duration:.4, ease:'power1.in', stagger:{each:.02, from:'random'}}, 2.15);
+    tl.to('#smoke', {opacity:.35, duration:1}, 2);
+    tl.add(() => steamEl.classList.add('on'), 2.3);
 
-  // texto sincronizado com a montagem
-  tl.to(header, {opacity:1, y:0, duration:.8, ease:'power3.out'}, .1);
-  tl.to('.hero-content .eyebrow', {opacity:1, y:0, duration:.7, ease:'power3.out'}, .35);
-  tl.to('.hero h1 .line > span', {yPercent:0, duration:1, ease:'power4.out', stagger:.14}, .5);
-  tl.to('.hero-content .sub', {opacity:1, y:0, duration:.8, ease:'power3.out'}, .95);
-  tl.to('.hero-content .btn', {opacity:1, y:0, duration:.8, ease:'power3.out'}, 1.15);
+    const imgs = [platter, ...pieces.map(p => p.el)];
+    Promise.race([
+      Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+      new Promise(r => setTimeout(r, 3000))
+    ]).then(() => { measure(); tl.play(); intro.play(); });
+  }
 
-  // fase 2 — convergem para a travessa
-  tl.to('#soyRing', {opacity:1, duration:.4}, .3);
-  tl.to('#soyRing', {opacity:0, scale:.85, duration:.9, ease:'power2.in', transformOrigin:'50% 50%'}, 1.4);
-  tl.fromTo('#plate', {opacity:0, y:40, scale:.86}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power3.out'}, 1.25);
-  tl.to('#rimlight', {opacity:1, duration:1.2}, 1.5);
-  tl.to(pieces, {c:1, duration:1.2, ease:'power3.inOut', stagger:{each:.05, from:'random'}}, 1.1);
-  // a travessa completa assume no lugar das peças
-  g.set(platter, {xPercent:-50});
-  tl.fromTo(platter, {opacity:0, scale:.95, y:10}, {opacity:1, scale:1, y:0, duration:.65, ease:'power2.out'}, 2.05);
-  tl.to(pieces, {fade:1, duration:.4, ease:'power1.in', stagger:{each:.02, from:'random'}}, 2.15);
-  tl.to('#smoke', {opacity:.35, duration:1}, 2);
-  tl.add(() => steamEl.classList.add('on'), 2.3);
-
-  // aguarda as fotos (máx. 3 s) antes de iniciar
-  const imgs = [platter, ...pieces.map(p => p.el)];
-  Promise.race([
-    Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
-    new Promise(r => setTimeout(r, 3000))
-  ]).then(() => { measure(); tl.play(); });
+  /* ---- modo principal: vídeo ---- */
+  tryVideo().then(ok => {
+    if(ok){ intro.play(); }
+    else { video.pause(); video.removeAttribute('src'); runPhotoIntro(); }
+  });
 
   // partículas flutuando em loop
   drops.forEach(d => {
@@ -485,6 +555,7 @@ svg{display:block}
     addEventListener('scroll', () => {
       const y = Math.min(scrollY, innerHeight);
       stage.style.translate = `0 ${y*.12}px`;
+      vWrap.style.translate = `0 ${y*.1}px`;
       pc.style.translate = `0 ${y*.22}px`;
     }, {passive:true});
   }
