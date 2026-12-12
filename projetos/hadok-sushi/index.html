@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AKAI Sushi — Mais que sushi, uma experiência</title>
-<meta name="description" content="AKAI Sushi: ingredientes selecionados, técnicas tradicionais e um sabor que vai além do comum.">
+<title>Hadok Sushi — Mais que sushi, uma experiência</title>
+<meta name="description" content="Hadok Sushi, em Campo Formoso (BA): ingredientes selecionados, técnicas tradicionais e um sabor que vai além do comum.">
 <meta name="theme-color" content="#7A0A12">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap">
@@ -43,7 +45,9 @@ svg{display:block}
   padding-inline:var(--gutter);transition:background .4s,backdrop-filter .4s,height .4s,box-shadow .4s}
 .header.scrolled{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);height:64px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .logo{display:flex;align-items:center;gap:.45em;font-family:var(--serif);font-weight:500;font-size:1.65rem;letter-spacing:.14em;color:var(--cream)}
-.logo .kanji{font-family:'Noto Serif JP',serif;color:var(--red);font-size:.92em;letter-spacing:0;text-shadow:0 0 18px rgba(232,30,43,.45)}
+.logo img{height:46px;width:auto;transition:height .4s}
+.header.scrolled .logo img{height:40px}
+.logo .kanji{font-family:'Noto Serif JP',serif;color:var(--red);font-size:.78em;letter-spacing:.02em;text-shadow:0 0 18px rgba(232,30,43,.45)}
 .nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(18px,2.6vw,40px)}
 .nav a{position:relative;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,234,217,.85);padding:6px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .4s var(--ease)}
@@ -56,10 +60,10 @@ svg{display:block}
 .menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .menu-open .burger span:nth-child(2){opacity:0}
 .menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{position:fixed;inset:0;z-index:45;background:rgba(10,10,10,.97);display:flex;flex-direction:column;justify-content:center;gap:26px;
+.mobile-menu{position:fixed;inset:0;z-index:45;background:#0a0a0a;display:flex;flex-direction:column;justify-content:center;gap:26px;
   padding:0 var(--gutter);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .mobile-menu a{font-family:var(--serif);font-size:2.4rem;font-weight:300;letter-spacing:.06em;text-transform:uppercase;transform:translateY(18px);opacity:0;transition:transform .5s var(--ease),opacity .5s}
-.mobile-menu .btn{align-self:flex-start;margin-top:14px;font-family:var(--sans)}
+.mobile-menu .btn{align-self:flex-start;margin-top:14px;font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.14em}
 .menu-open .mobile-menu{opacity:1;visibility:visible}
 .menu-open .mobile-menu a{transform:none;opacity:1}
 .menu-open .mobile-menu a:nth-child(2){transition-delay:.05s}.menu-open .mobile-menu a:nth-child(3){transition-delay:.1s}
@@ -227,6 +231,7 @@ svg{display:block}
 }
 @media (max-width:480px){
   .logo{font-size:1.4rem}
+  .logo img{height:38px}
   .actions{gap:8px}
   .stage{width:100%;margin:-2% 0 50px}
 }
@@ -261,7 +266,7 @@ svg{display:block}
 </svg>
 
 <header class="header" id="header">
-  <a href="#inicio" class="logo" aria-label="AKAI Sushi — início">AKAI <span class="kanji">赤</span></a>
+  <a href="#inicio" class="logo" aria-label="Hadok Sushi — início"><img src="img/logo-hadok-texto.webp" alt="Hadok Sushi" width="527" height="148"></a>
   <nav class="nav" aria-label="Principal">
     <a href="#inicio" class="active">Início</a>
     <a href="#cardapio">Cardápio</a>
@@ -663,8 +668,8 @@ svg{display:block}
   const g = window.gsap;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // >>> Link do AKAI no app Pede.ai (troque aqui) <<<
-  const PEDEAI_URL = '#';
+  // >>> Link do Hadok Sushi no app Pede.ai <<<
+  const PEDEAI_URL = 'https://pede.ai/ba/campo-formoso/hadok-sushi-35071';
   document.querySelectorAll('[data-pedeai]').forEach(a => {
     a.href = PEDEAI_URL;
     if(PEDEAI_URL === '#'){ a.removeAttribute('target'); a.addEventListener('click', e => e.preventDefault()); }
@@ -673,15 +678,15 @@ svg{display:block}
   const IMG = 'img/';
   const PECAS = [
     {n:'Nigiri Salmão', d:'Salmão fresco sobre arroz temperado.', img:'nigiri', w:'66%'},
-    {n:'Uramaki Akai', d:'Salmão, cream cheese, cebolinha e ovas.', img:'uramaki', w:'40%'},
+    {n:'Uramaki Hadok', d:'Salmão, cream cheese, cebolinha e ovas.', img:'uramaki', w:'40%'},
     {n:'Joia Especial', d:'Salmão maçaricado coberto de ovas.', img:'ovas', w:'52%'},
     {n:'Hossomaki Philadelphia', d:'Salmão e cream cheese envoltos em alga.', img:'maki', w:'44%'},
     {n:'Rosa de Salmão', d:'Lâminas de salmão montadas em flor.', img:'rosa-salmao', w:'50%'},
     {n:'Sashimi de Salmão', d:'Cortes frescos, servidos ao natural.', img:'salmao-file', w:'38%'},
   ].map(i => Object.assign(i, {tag:'Peça'}));
   const COMBOS = [
-    {n:'Combinado Akai', d:'Nigiris, uramakis, rosa e sashimi de salmão.', img:'travessa', w:'88%', tag:'Combo · 20 peças'},
-    {n:'Barca Akai', d:'Seleção do chef com rolls, nigiris, ovas e sashimi.', img:'hero-final', cover:true, tag:'Combo · 40 peças'},
+    {n:'Combinado Hadok', d:'Nigiris, uramakis, rosa e sashimi de salmão.', img:'travessa', w:'88%', tag:'Combo · 20 peças'},
+    {n:'Barca Hadok', d:'Seleção do chef com rolls, nigiris, ovas e sashimi.', img:'hero-final', cover:true, tag:'Combo · 40 peças'},
   ];
   const CATS = [
     {id:'todos', label:'Todos', items:[...PECAS, ...COMBOS]},
