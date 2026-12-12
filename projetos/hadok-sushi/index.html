@@ -1,19 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="js">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hadok Sushi — Mais que sushi, uma experiência</title>
 <meta name="description" content="Hadok Sushi, em Campo Formoso (BA): ingredientes selecionados, técnicas tradicionais e um sabor que vai além do comum.">
 <meta name="theme-color" content="#7A0A12">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Hadok Sushi — Sushi em Campo Formoso">
+<meta property="og:description" content="Sushi delivery premium com peixe fresco. Peça pelo Pede.ai ou fale com a gente no WhatsApp.">
+<meta property="og:image" content="img/hero-final.webp">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Hadok Sushi", "servesCuisine": ["Japonesa", "Sushi"], "description": "Sushi delivery premium com peixe fresco em Campo Formoso (BA).", "telephone": "+55 74 98874-6651", "address": {"@type": "PostalAddress", "addressLocality": "Campo Formoso", "addressRegion": "BA", "addressCountry": "BR"}, "areaServed": ["Campo Formoso", "Antônio Gonçalves", "Poços"], "sameAs": ["https://www.instagram.com/hadoksushi/", "https://pede.ai/ba/campo-formoso/hadok-sushi-35071"], "hasMenu": "https://pede.ai/ba/campo-formoso/hadok-sushi-35071", "image": "img/hero-final.webp"}</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap" media="print" onload="this.media='all'">
+<noscript><style>.res-bg{background-image:url(img/reserva.webp)}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@600&display=swap"></noscript>
 <style>
 :root{
   --red:#E81E2B; --red-1:#C8101E; --red-2:#7A0A12;
+  --red-on-dark:#FF3B47; --red-on-light:#C8101E;   /* vermelho para textos pequenos (contraste AA) */
   --black:#0A0A0A; --cream:#F5EAD9; --ink:#141414; --muted:#9a8f88;
   --serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -27,6 +38,12 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg{display:block}
 
+/* ---------- Acessibilidade ---------- */
+:focus-visible{outline:2px solid var(--red-on-dark);outline-offset:3px;border-radius:6px}
+.menu :focus-visible,.testi :focus-visible{outline-color:var(--red-on-light)}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-size:.85rem;font-weight:600;transition:top .3s}
+.skip:focus{top:12px}
+
 /* ---------- Botões ---------- */
 .btn{display:inline-flex;align-items:center;gap:.7em;background:var(--red);color:#fff;border-radius:999px;
   padding:1.05em 1.9em;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
@@ -36,7 +53,8 @@ svg{display:block}
 .btn:hover svg{transform:translateX(4px)}
 .btn--sm{padding:.85em 1.4em;font-size:.66rem}
 
-.eyebrow{display:inline-flex;align-items:center;gap:.8em;font-size:.68rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+.eyebrow{display:inline-flex;align-items:center;gap:.8em;font-size:.68rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--red-on-dark)}
+.menu .eyebrow,.testi .eyebrow{color:var(--red-on-light)}
 .eyebrow--light{color:var(--cream)}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 
@@ -154,7 +172,7 @@ svg{display:block}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:44px 0 36px}
 .tab{padding:.85em 1.45em;border-radius:999px;border:1px solid rgba(20,20,20,.14);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#3a332f;
   transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease),box-shadow .35s}
-.tab:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
+.tab:hover{border-color:var(--red-on-light);color:var(--red-on-light);transform:translateY(-1px)}
 .tab.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(232,30,43,.8)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.6vw,22px)}
 .card{border-radius:14px;overflow:hidden;background:#0f0f0f;box-shadow:0 30px 60px -30px rgba(40,10,10,.55),0 6px 16px -8px rgba(0,0,0,.25);
@@ -177,7 +195,7 @@ svg{display:block}
 .card-body{padding:20px 22px 24px;color:var(--cream);display:flex;flex-direction:column;gap:7px;flex:1}
 .card-body h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:.01em}
 .card-body p{font-size:.8rem;color:#a39890;line-height:1.5}
-.card-tag{font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.card-tag{font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--red-on-dark)}
 .card-media.cover img{left:0;bottom:0;width:100%;height:100%;object-fit:cover;transform:none}
 .card:hover .card-media.cover img{transform:scale(1.05)}
 .card-media.cover::before{display:none}
@@ -249,7 +267,7 @@ svg{display:block}
 .dl-perks li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;font-size:.78rem;color:#efe6dd;line-height:1.4;max-width:96px}
 .dl-perks .perk-ico{width:46px;height:46px}
 .dl-perks .perk-ico svg{width:20px;height:20px}
-.dl-note{margin-top:16px;font-size:.75rem;color:rgba(245,234,217,.45)}
+
 
 @media (max-width:980px){
   .ambient{min-height:auto;padding:150px var(--gutter) 160px}
@@ -276,11 +294,13 @@ svg{display:block}
 .tst-name{font-family:var(--serif);font-weight:600;font-size:1.1rem}
 .tst-stars{color:var(--red);letter-spacing:2px;font-size:.8rem}
 .tst-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.6;color:#3a332f}
-.tst-card.ph blockquote{color:#9a8f88}
+.tst-card.ph blockquote{color:#6f655f}
 .tst-ctrl{display:flex;flex-direction:column;align-items:center;gap:26px}
-.tst-dots{display:flex;gap:7px}
-.tst-dots button{width:7px;height:7px;border-radius:999px;background:rgba(20,20,20,.2);transition:width .4s var(--ease),background .4s}
-.tst-dots button.on{width:22px;background:var(--red)}
+.tst-dots{display:flex;gap:0}
+.tst-dots button{position:relative;width:24px;height:24px;display:grid;place-items:center}
+.tst-dots button::before{content:"";width:7px;height:7px;border-radius:999px;background:rgba(20,20,20,.25);transition:width .4s var(--ease),background .4s}
+.tst-dots button.on{width:34px}
+.tst-dots button.on::before{width:22px;background:var(--red)}
 .tst-arrows{display:flex;gap:12px}
 .tst-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(20,20,20,.18);display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease)}
 .tst-arrows button:hover{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
@@ -288,7 +308,8 @@ svg{display:block}
 
 /* ---------- Reserva ---------- */
 .reserve{position:relative;min-height:min(86vh,780px);display:flex;align-items:center;overflow:hidden;background:#3a0007;padding:clamp(110px,11vw,160px) var(--gutter) clamp(150px,14vw,210px)}
-.res-bg{position:absolute;inset:-12% 0;background:url(img/reserva.webp) 58% 50%/cover no-repeat;will-change:transform}
+.res-bg{position:absolute;inset:-12% 0;background:58% 50%/cover no-repeat;will-change:transform}
+.res-bg.on{background-image:url(img/reserva.webp)}
 .reserve::before{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(90deg,rgba(70,0,8,.92) 0%,rgba(110,4,16,.72) 38%,rgba(120,6,18,.25) 70%,rgba(60,0,8,.35) 100%),
     radial-gradient(120% 100% at 70% 50%,transparent 45%,rgba(20,0,3,.6) 100%)}
@@ -305,13 +326,13 @@ svg{display:block}
 .ft-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s var(--ease)}
 .ft-social a:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px)}
 .ft-social svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ft-col h4{font-size:.66rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+.ft-col .ft-h{font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red-on-dark);margin-bottom:22px}
 .ft-col ul{list-style:none;display:flex;flex-direction:column;gap:13px;font-size:.88rem}
 .ft-col a{transition:color .3s}
 .ft-col a:hover{color:#fff}
 .ft-info li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
 .ft-info svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--red);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ft-link{color:var(--red)!important;font-size:.82rem;display:inline-flex;align-items:center;gap:6px}
+.ft-link{color:var(--red-on-dark)!important;font-size:.82rem;display:inline-flex;align-items:center;gap:6px}
 .ft-link:hover{color:#ff5a63!important}
 .ft-news p{font-size:.86rem;line-height:1.65;margin-bottom:20px}
 .ft-ig{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 6px 6px 20px;font-size:.86rem;color:#f5ead9;transition:border-color .3s}
@@ -319,7 +340,7 @@ svg{display:block}
 .ft-ig span.go{width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease)}
 .ft-ig:hover span.go{transform:rotate(-45deg)}
 .ft-ig svg{width:16px;height:16px}
-.ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 30px;font-size:.75rem;color:rgba(245,234,217,.45)}
+.ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 30px;font-size:.75rem;color:rgba(245,234,217,.62)}
 .ft-pattern{height:44px;margin:0 calc(var(--gutter) * -1);opacity:.5;
   background:radial-gradient(circle at 50% 100%,transparent 13px,rgba(232,30,43,.55) 14px,transparent 15px,transparent 19px,rgba(232,30,43,.35) 20px,transparent 21px,transparent 25px,rgba(232,30,43,.2) 26px,transparent 27px) 0 0/56px 28px repeat-x,
     radial-gradient(circle at 50% 100%,transparent 13px,rgba(232,30,43,.4) 14px,transparent 15px,transparent 19px,rgba(232,30,43,.25) 20px,transparent 21px) 28px 16px/56px 28px repeat-x}
@@ -397,8 +418,9 @@ svg{display:block}
   </defs>
 </svg>
 
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
 <header class="header" id="header">
-  <a href="#inicio" class="logo" aria-label="Hadok Sushi — início"><img src="img/logo-hadok-texto.webp" alt="Hadok Sushi" width="527" height="148"></a>
+  <a href="#inicio" class="logo" aria-label="Hadok Sushi — início"><img src="img/logo-hadok-texto.webp" alt="Hadok Sushi" width="340" height="95"></a>
   <nav class="nav" aria-label="Principal">
     <a href="#inicio" class="active">Início</a>
     <a href="#cardapio">Cardápio</a>
@@ -496,7 +518,7 @@ svg{display:block}
     <span class="eyebrow reveal">Nosso cardápio</span>
     <h2 class="sec-title reveal" style="--d:.08s">Sabores<br>que impressionam</h2>
     <p class="sec-sub reveal" style="--d:.16s">Do clássico ao autoral, cada peça e cada combo são pensados para surpreender.</p>
-    <div class="tabs reveal" style="--d:.24s" role="tablist" aria-label="Categorias do cardápio" id="tabs"></div>
+    <div class="tabs reveal" style="--d:.24s" role="group" aria-label="Filtrar cardápio" id="tabs"></div>
     <div class="grid" id="menuGrid" aria-live="polite"></div>
     <div class="menu-cta reveal">
       <p>Delivery e retirada pelo app <strong>Pede.ai</strong>.</p>
@@ -531,7 +553,7 @@ svg{display:block}
     </svg>
     <div class="dl-visual reveal">
       <svg class="dl-ring" viewBox="0 0 1 1" aria-hidden="true"><circle cx=".5" cy=".5" r=".49"/></svg>
-      <div class="dl-blob"><img src="img/hero-final.webp" alt="Uramakis, nigiris e rosa de salmão do Hadok Sushi" loading="lazy"></div>
+      <div class="dl-blob"><img src="img/hero-final.webp" srcset="img/hero-final-sm.webp 640w, img/hero-final.webp 1280w" sizes="(max-width:980px) 120vw, 60vw" alt="Uramakis, nigiris e rosa de salmão do Hadok Sushi" loading="lazy"></div>
     </div>
     <div class="dl-copy">
       <span class="eyebrow reveal">Peça em casa</span>
@@ -553,7 +575,7 @@ svg{display:block}
     <p class="sec-sub reveal" style="--d:.16s">Mais do que pratos, servimos momentos que ficam na memória.</p>
     <div class="tst-viewport reveal" style="--d:.24s" id="tstView"><div class="tst-track" id="tstTrack"></div></div>
     <div class="tst-ctrl">
-      <div class="tst-dots" id="tstDots" role="tablist" aria-label="Depoimentos"></div>
+      <div class="tst-dots" id="tstDots" aria-label="Escolher depoimento"></div>
       <div class="tst-arrows">
         <button id="tstPrev" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
         <button id="tstNext" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -578,7 +600,7 @@ svg{display:block}
 <footer class="footer" id="contato">
   <div class="ft-grid">
     <div class="ft-about reveal">
-      <img class="ft-logo" src="img/logo-hadok.webp" alt="Hadok Sushi" width="527" height="336" loading="lazy">
+      <img class="ft-logo" src="img/logo-hadok.webp" alt="Hadok Sushi" width="320" height="204" loading="lazy">
       <p>Sushi delivery premium com peixe fresco, direto de Campo Formoso para a sua mesa.</p>
       <div class="ft-social">
         <a href="https://www.instagram.com/hadoksushi/" target="_blank" rel="noopener" aria-label="Instagram @hadoksushi"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
@@ -587,20 +609,20 @@ svg{display:block}
       </div>
     </div>
     <div class="ft-col reveal" style="--d:.08s">
-      <h4>Navegação</h4>
+      <h2 class="ft-h">Navegação</h2>
       <ul><li><a href="#inicio">Início</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#experiencia">Experiência</a></li><li><a href="#sobre">Delivery</a></li><li><a href="#reserva">Reserva</a></li></ul>
     </div>
     <div class="ft-col ft-info reveal" style="--d:.16s">
-      <h4>Atendimento</h4>
+      <h2 class="ft-h">Atendimento</h2>
       <ul>
         <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2Z"/></svg><a href="tel:+5574988746651">(74) 98874-6651</a></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Horários e cardápio completo no <a href="#" data-pedeai target="_blank" rel="noopener" style="color:#fff">Pede.ai</a></span></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Horários e cardápio completo no <a href="#" data-pedeai target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Pede.ai</a></span></li>
         <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Campo Formoso – BA<br>Entregamos em Antônio Gonçalves e Poços</span></li>
         <li><a class="ft-link" href="https://www.google.com/maps/search/?api=1&query=Hadok%20Sushi%20Campo%20Formoso%20BA" target="_blank" rel="noopener">Ver no Google →</a></li>
       </ul>
     </div>
     <div class="ft-col ft-news reveal" style="--d:.24s">
-      <h4>Fique por dentro</h4>
+      <h2 class="ft-h">Fique por dentro</h2>
       <p>Promoções, lançamentos e os bastidores da cozinha no nosso Instagram.</p>
       <a class="ft-ig" href="https://www.instagram.com/hadoksushi/" target="_blank" rel="noopener">@hadoksushi <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -744,10 +766,12 @@ svg{display:block}
   const toggleMenu = open => {
     document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     document.body.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => toggleMenu(!document.body.classList.contains('menu-open')));
   document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  addEventListener('keydown', e => { if(e.key === 'Escape' && document.body.classList.contains('menu-open')){ toggleMenu(false); burger.focus(); } });
 
   // item ativo do menu conforme a seção visível
   const links = [...document.querySelectorAll('.nav a')];
@@ -931,15 +955,21 @@ svg{display:block}
     const b = document.createElement('button');
     b.className = 'tab' + (i === 0 ? ' active' : '');
     b.textContent = c.label;
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', i === 0);
+    b.setAttribute('aria-pressed', i === 0);
     b.dataset.id = c.id;
     tabsEl.appendChild(b);
   });
 
-  const cardHTML = it => `<article class="card"><div class="card-media${it.cover ? ' cover' : ''}">
-      <img src="${IMG + it.img}.webp" alt="${it.n}" loading="lazy" style="--w:${it.w || '60%'}"></div>
+  // largura real dos arquivos (versão -sm e original) para o navegador escolher o menor suficiente
+  const SIZES = {'nigiri':[420,560],'uramaki':[320,425],'ovas':[360,440],'maki':[340,440],'rosa-salmao':[380,600],
+    'salmao-file':[300,487],'travessa':[640,1278],'hero-final':[640,1280]};
+  const cardHTML = it => {
+    const [sm, lg] = SIZES[it.img], f = it.cover ? 1 : parseFloat(it.w || '60') / 100;
+    return `<article class="card"><div class="card-media${it.cover ? ' cover' : ''}">
+      <img src="${IMG + it.img}-sm.webp" srcset="${IMG + it.img}-sm.webp ${sm}w, ${IMG + it.img}.webp ${lg}w"
+        sizes="(max-width:640px) ${Math.round(84*f)}vw, ${Math.round(40*f)}vw" alt="${it.n}" loading="lazy" decoding="async" style="--w:${it.w || '60%'}"></div>
       <div class="card-body"><span class="card-tag">${it.tag}</span><h3>${it.n}</h3><p>${it.d}</p></div></article>`;
+  };
 
   let current = 'todos', busy = false;
   function paint(animate){
@@ -960,7 +990,7 @@ svg{display:block}
     const b = e.target.closest('.tab');
     if(!b || busy || b.dataset.id === current) return;
     current = b.dataset.id;
-    tabsEl.querySelectorAll('.tab').forEach(t => { const on = t === b; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+    tabsEl.querySelectorAll('.tab').forEach(t => { const on = t === b; t.classList.toggle('active', on); t.setAttribute('aria-pressed', on); });
     tabsEl.scrollTo({left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth)/2, behavior:'smooth'});
     paint(true);
   });
@@ -968,9 +998,13 @@ svg{display:block}
 
   /* ---- Ambiente: usa a foto real se existir (img/ambiente.webp) + parallax ---- */
   const ambPhoto = document.getElementById('ambPhoto');
-  const probe = new Image();
-  probe.onload = () => { ambPhoto.style.backgroundImage = 'url(img/ambiente.webp)'; ambPhoto.classList.add('ok'); };
-  probe.src = 'img/ambiente.webp';
+  // >>> quando a foto real do salão estiver em img/ambiente.webp, mude para true <<<
+  const HAS_AMBIENT_PHOTO = false;
+  if(HAS_AMBIENT_PHOTO){
+    const probe = new Image();
+    probe.onload = () => { ambPhoto.style.backgroundImage = 'url(img/ambiente.webp)'; ambPhoto.classList.add('ok'); };
+    probe.src = 'img/ambiente.webp';
+  }
   const ambBg = document.getElementById('ambBg');
   const amb = document.getElementById('experiencia');
   if(!reduce){
@@ -1014,7 +1048,7 @@ svg{display:block}
     tIdx = (i + pages) % pages;
     const step = cards[0].offsetWidth + 22;
     track.style.transform = `translateX(${-tIdx * step}px)`;
-    [...dotsEl.children].forEach((d, k) => d.classList.toggle('on', k === tIdx));
+    [...dotsEl.children].forEach((d, k) => { d.classList.toggle('on', k === tIdx); d.setAttribute('aria-current', k === tIdx); });
   }
   const restart = () => { clearInterval(auto); if(!reduce) auto = setInterval(() => goT(tIdx + 1), 6000); };
   document.getElementById('tstPrev').onclick = () => { goT(tIdx - 1); restart(); };
@@ -1022,6 +1056,7 @@ svg{display:block}
   dotsEl.addEventListener('click', e => { const b = e.target.closest('button'); if(b){ goT([...dotsEl.children].indexOf(b)); restart(); } });
   view.addEventListener('mouseenter', () => clearInterval(auto));
   view.addEventListener('mouseleave', restart);
+  document.getElementById('depoimentos').addEventListener('focusin', () => clearInterval(auto));
   // arrastar / deslizar
   let sx = null;
   view.addEventListener('pointerdown', e => { sx = e.clientX; });
@@ -1029,8 +1064,9 @@ svg{display:block}
   addEventListener('resize', layoutT);
   layoutT(); restart();
 
-  /* ---- Reserva: parallax ---- */
+  /* ---- Reserva: carrega o fundo perto da tela + parallax ---- */
   const resBg = document.getElementById('resBg'), resSec = document.getElementById('reserva');
+  new IntersectionObserver((es, o) => { if(es[0].isIntersecting){ resBg.classList.add('on'); o.disconnect(); } }, {rootMargin:'600px 0px'}).observe(resSec);
   if(!reduce){
     let rt = false;
     const rp = () => { const r = resSec.getBoundingClientRect();
