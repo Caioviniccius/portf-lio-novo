@@ -88,9 +88,11 @@ svg{display:block}
 
 .stage{position:absolute;z-index:3;right:max(2vw,calc(var(--gutter) - 120px));top:50%;width:min(54vw,780px);aspect-ratio:1/.92;transform:translateY(-52%);pointer-events:none}
 .stage-inner{position:absolute;inset:0}
-.piece{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0}
-.piece svg{width:100%;height:auto;overflow:visible}
-.plate{position:absolute;left:50%;top:67%;width:96%;transform:translate(-50%,-50%);opacity:0;z-index:1}
+.piece{position:absolute;left:0;top:0;height:auto;will-change:transform,opacity;opacity:0;user-select:none;
+  filter:none;-webkit-user-drag:none}
+.platter-img{position:absolute;left:50%;height:auto;transform:translateX(-50%);z-index:5;opacity:0;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(255,60,40,.12))}
+.plate{position:absolute;left:50%;top:69%;width:98%;transform:translate(-50%,-50%);opacity:0;z-index:1}
 .plate svg{width:100%;height:auto}
 .soy-ring{position:absolute;inset:-4%;width:108%;height:108%;z-index:2;opacity:0}
 .rimlight{position:absolute;left:12%;right:12%;top:40%;height:40%;border-radius:50%;z-index:0;
@@ -127,8 +129,8 @@ svg{display:block}
 .stub.cream h2{color:rgba(20,20,20,.16)}.stub.cream p{color:rgba(20,20,20,.4)}
 
 /* sem JS/GSAP ou movimento reduzido: mostra composição final */
-.static .piece,.static .plate,.static .rimlight{opacity:1!important}
-.static .piece.melt{opacity:0!important}
+.static .plate,.static .rimlight,.static .platter-img{opacity:1!important}
+.static .piece{opacity:0!important}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:980px){
@@ -144,7 +146,7 @@ svg{display:block}
 @media (max-width:480px){
   .logo{font-size:1.4rem}
   .actions{gap:8px}
-  .stage{width:108%;margin:0 -4% 60px}
+  .stage{width:100%;margin:-2% 0 50px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -157,27 +159,6 @@ svg{display:block}
 <!-- defs compartilhadas das ilustrações -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="gSalmon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffa27a"/><stop offset=".45" stop-color="#f7743f"/><stop offset="1" stop-color="#e0482a"/>
-    </linearGradient>
-    <linearGradient id="gSalmonSide" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e8582f"/><stop offset="1" stop-color="#b8341e"/>
-    </linearGradient>
-    <radialGradient id="gRice" cx=".4" cy=".35" r=".75">
-      <stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#efe7da"/><stop offset="1" stop-color="#c9bba6"/>
-    </radialGradient>
-    <linearGradient id="gRiceSide" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e9e0d1"/><stop offset="1" stop-color="#b3a38c"/>
-    </linearGradient>
-    <linearGradient id="gNori" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0d0e0b"/><stop offset=".35" stop-color="#2b2e26"/><stop offset=".55" stop-color="#191a16"/><stop offset="1" stop-color="#070806"/>
-    </linearGradient>
-    <linearGradient id="gTuna" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d42a3e"/><stop offset=".6" stop-color="#a8122a"/><stop offset="1" stop-color="#6e0a1b"/>
-    </linearGradient>
-    <radialGradient id="gRoe" cx=".35" cy=".3" r=".7">
-      <stop offset="0" stop-color="#ffd08a"/><stop offset=".35" stop-color="#ff7a26"/><stop offset=".8" stop-color="#d2420f"/><stop offset="1" stop-color="#8f2205"/>
-    </radialGradient>
     <radialGradient id="gPlateTop" cx=".5" cy=".2" r=".9">
       <stop offset="0" stop-color="#3b3334"/><stop offset=".55" stop-color="#1f1a1b"/><stop offset="1" stop-color="#0c0a0a"/>
     </radialGradient>
@@ -187,12 +168,6 @@ svg{display:block}
     <linearGradient id="gSoy" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#4a0309"/><stop offset=".5" stop-color="#8a0c18"/><stop offset="1" stop-color="#2a0205"/>
     </linearGradient>
-    <radialGradient id="gGinger" cx=".4" cy=".35" r=".8">
-      <stop offset="0" stop-color="#ffd9cc"/><stop offset=".6" stop-color="#f4a99b"/><stop offset="1" stop-color="#d9787a"/>
-    </radialGradient>
-    <radialGradient id="gWasabi" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#d4e58a"/><stop offset=".6" stop-color="#9dbb45"/><stop offset="1" stop-color="#5d7a22"/>
-    </radialGradient>
     <filter id="fStone" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4" result="n"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18" result="m"/>
@@ -290,150 +265,9 @@ svg{display:block}
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
   const R = (a,b) => a + rnd()*(b-a);
-  let uid = 0;
-  const id = p => p + (++uid);
 
-  /* textura de grãos de arroz */
-  function grains(cx, cy, rx, ry, n, clip){
-    let s = '';
-    for(let i=0;i<n;i++){
-      const t = rnd()*Math.PI*2, d = Math.sqrt(rnd());
-      const x = cx + Math.cos(t)*rx*d, y = cy + Math.sin(t)*ry*d;
-      s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${R(3.2,4.6).toFixed(1)}" ry="${R(1.6,2.2).toFixed(1)}" transform="rotate(${(R(0,180)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#fffdf6" stroke="rgba(120,100,70,.18)" stroke-width=".6"/>`;
-    }
-    return clip ? `<g clip-path="url(#${clip})">${s}</g>` : s;
-  }
-  function roeBalls(cx, cy, rx, ry, n, rMin, rMax){
-    const arr = [];
-    for(let i=0;i<n;i++){
-      const t = rnd()*Math.PI*2, d = Math.sqrt(rnd());
-      arr.push({x:cx+Math.cos(t)*rx*d, y:cy+Math.sin(t)*ry*d, r:R(rMin,rMax)});
-    }
-    arr.sort((a,b)=>a.y-b.y);
-    return arr.map(b=>`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="url(#gRoe)" stroke="rgba(120,20,0,.35)" stroke-width=".5"/><circle cx="${(b.x-b.r*.35).toFixed(1)}" cy="${(b.y-b.r*.4).toFixed(1)}" r="${(b.r*.28).toFixed(1)}" fill="#fff" opacity=".85"/>`).join('');
-  }
-  function stripes(n, x0, x1, y0, y1, bend, w){
-    let s='';
-    for(let i=0;i<n;i++){
-      const x = x0 + (x1-x0)*(i+.5)/n + R(-4,4);
-      s += `<path d="M${x-bend},${y1} Q${x+bend*.6},${(y0+y1)/2} ${x+bend},${y0}" stroke="#ffe0cf" stroke-width="${R(w*.6,w).toFixed(1)}" fill="none" opacity="${R(.55,.85).toFixed(2)}" stroke-linecap="round"/>`;
-    }
-    return s;
-  }
-  const shadow = (cx,cy,rx,ry,o=.5) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="rgba(0,0,0,${o})" filter="url(#fSoft)"/>`;
-
-  /* ================= Ilustrações (SVG) ================= */
+  /* ================= Travessa de pedra (SVG) ================= */
   const ART = {
-    nigiri(){
-      const c = id('cn');
-      const salmon = 'M14,88 C22,50 92,28 152,34 C194,38 216,60 206,84 C198,100 172,95 148,98 C110,102 52,114 24,108 C14,106 11,98 14,88Z';
-      return `<svg viewBox="0 0 220 150">${shadow(112,128,92,12)}
-        <path d="M28,102 C26,72 192,68 194,100 C196,128 30,132 28,102Z" fill="url(#gRice)"/>
-        <clipPath id="${c}r"><path d="M28,102 C26,72 192,68 194,100 C196,128 30,132 28,102Z"/></clipPath>${grains(111,104,84,22,70,c+'r')}
-        <clipPath id="${c}"><path d="${salmon}"/></clipPath>
-        <path d="${salmon}" fill="url(#gSalmon)"/>
-        <g clip-path="url(#${c})">${stripes(8,20,210,20,115,18,5)}
-          <path d="M20,80 C60,48 130,34 200,52" stroke="#fff" stroke-width="10" opacity=".18" fill="none" filter="url(#fSoft)"/>
-          <path d="M14,104 C80,110 150,96 210,86 L210,120 L14,120Z" fill="#8a1d0d" opacity=".25"/></g>
-        <path d="${salmon}" fill="none" stroke="#ff4b3a" stroke-opacity=".35" stroke-width="1.5"/></svg>`;
-    },
-    uramaki(){
-      const c = id('cu');
-      return `<svg viewBox="0 0 200 190">${shadow(100,168,82,12)}
-        <path d="M20,92 L20,132 C20,164 180,164 180,132 L180,92Z" fill="url(#gRiceSide)"/>
-        <clipPath id="${c}s"><path d="M20,92 L20,132 C20,164 180,164 180,132 L180,92Z"/></clipPath>${grains(100,128,80,30,55,c+'s')}
-        <path d="M20,96 C30,120 170,120 180,96" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="6"/>
-        <ellipse cx="100" cy="92" rx="80" ry="50" fill="url(#gRice)"/>
-        <clipPath id="${c}t"><ellipse cx="100" cy="92" rx="80" ry="50"/></clipPath>${grains(100,92,78,48,80,c+'t')}
-        ${Array.from({length:18},()=>`<ellipse cx="${R(30,170).toFixed(0)}" cy="${R(60,128).toFixed(0)}" rx="1.6" ry="1" fill="#2a221a" opacity=".75"/>`).join('')}
-        <ellipse cx="100" cy="94" rx="44" ry="27" fill="#14150f"/>
-        <ellipse cx="100" cy="94" rx="39" ry="23" fill="#fbf6ee"/>
-        <path d="M66,92 C72,74 100,72 112,82 C118,90 108,104 90,108 C74,110 64,102 66,92Z" fill="url(#gSalmon)"/>
-        <path d="M110,84 C124,78 138,88 134,100 C130,110 116,112 108,104Z" fill="#8fb04a"/>
-        <path d="M112,86 C122,84 130,90 128,98" stroke="#c8dd85" stroke-width="2" fill="none" opacity=".7"/>
-        <g>${roeBalls(100,62,56,20,34,4.6,6.2)}</g>
-        ${Array.from({length:10},()=>`<circle cx="${R(52,150).toFixed(0)}" cy="${R(46,70).toFixed(0)}" r="2.2" fill="#3f7a2a"/>`).join('')}
-      </svg>`;
-    },
-    hosomaki(){
-      const c = id('ch');
-      return `<svg viewBox="0 0 180 180">${shadow(90,160,70,10)}
-        <path d="M24,78 L24,128 C24,160 156,160 156,128 L156,78Z" fill="url(#gNori)"/>
-        <path d="M44,90 L44,150" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
-        <ellipse cx="90" cy="78" rx="66" ry="42" fill="#121310"/>
-        <ellipse cx="90" cy="78" rx="60" ry="37" fill="url(#gRice)"/>
-        <clipPath id="${c}"><ellipse cx="90" cy="78" rx="60" ry="37"/></clipPath>${grains(90,78,58,36,60,c)}
-        <ellipse cx="90" cy="79" rx="24" ry="15" fill="#e45a32"/>
-        <path d="M70,78 C78,66 100,66 108,76" stroke="#ffd2bd" stroke-width="3" fill="none" opacity=".75"/>
-        <path d="M76,86 C86,90 100,88 108,82" stroke="#b93a1d" stroke-width="2" fill="none" opacity=".6"/>
-      </svg>`;
-    },
-    sashimi(){
-      const slice = (dx,dy,c) => {
-        const d = `M${10+dx},${70+dy} C${20+dx},${36+dy} ${110+dx},${22+dy} ${160+dx},${34+dy} C${178+dx},${40+dy} ${176+dx},${60+dy} ${160+dx},${70+dy} C${120+dx},${90+dy} ${40+dx},${98+dy} ${18+dx},${88+dy} C${10+dx},${84+dy} ${8+dx},${78+dy} ${10+dx},${70+dy}Z`;
-        return `<clipPath id="${c}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#gSalmon)"/><g clip-path="url(#${c})">${stripes(7,dx,170+dx,20+dy,100+dy,14,4)}<path d="M${dx},${92+dy} C${60+dx},${96+dy} ${130+dx},${80+dy} ${180+dx},${62+dy} L${180+dx},${110+dy} L${dx},${110+dy}Z" fill="#7a1a0c" opacity=".3"/></g>`;
-      };
-      return `<svg viewBox="0 0 240 130">${shadow(120,108,100,12)}${slice(52,10,id('cs'))}${slice(26,6,id('cs'))}${slice(0,2,id('cs'))}</svg>`;
-    },
-    tuna(){
-      const d = 'M10,62 C18,30 120,16 176,30 C196,36 196,58 178,66 C130,86 46,94 20,84 C10,80 8,72 10,62Z';
-      const c = id('ct');
-      return `<svg viewBox="0 0 200 110">${shadow(100,92,90,10)}
-        <path d="M14,70 C40,98 140,92 182,70 L184,80 C140,104 40,108 16,84Z" fill="#5c0614"/>
-        <clipPath id="${c}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#gTuna)"/>
-        <g clip-path="url(#${c})">${Array.from({length:6},(_,i)=>`<path d="M${30+i*26},88 Q${40+i*26},50 ${52+i*26},22" stroke="#ff8a96" stroke-width="2" fill="none" opacity=".22"/>`).join('')}
-        <path d="M20,50 C70,26 140,22 186,40" stroke="#fff" stroke-width="8" opacity=".14" fill="none" filter="url(#fSoft)"/></g></svg>`;
-    },
-    fillet(){
-      const top = 'M30,70 L150,20 C170,14 190,18 204,30 L240,70 C246,78 242,86 232,90 L110,138 C96,144 80,142 70,132 L26,88 C20,82 22,74 30,70Z';
-      const c = id('cf');
-      let chev = '';
-      for(let i=0;i<8;i++){ const o=i*22; chev += `<path d="M${38+o},${96-o*.35} L${92+o*.8},${62-o*.42} L${140+o*.7},${96-o*.62}" stroke="#ffe4d4" stroke-width="${R(5,8).toFixed(1)}" fill="none" stroke-linejoin="round" opacity=".7"/>`; }
-      return `<svg viewBox="0 0 260 190">
-        <path d="M26,88 L70,132 C80,142 96,144 110,138 L232,90 L234,112 L112,162 C96,168 78,166 66,154 L24,110Z" fill="url(#gSalmonSide)"/>
-        ${Array.from({length:7},(_,i)=>`<path d="M${70+i*24},${150-i*9} l2,-20" stroke="#ffc6ad" stroke-width="3" opacity=".45"/>`).join('')}
-        <clipPath id="${c}"><path d="${top}"/></clipPath><path d="${top}" fill="url(#gSalmon)"/>
-        <g clip-path="url(#${c})">${chev}<path d="M40,70 L160,20" stroke="#fff" stroke-width="14" opacity=".16" filter="url(#fSoft)"/></g></svg>`;
-    },
-    riceball(){
-      const c = id('cr');
-      return `<svg viewBox="0 0 160 160"><clipPath id="${c}"><circle cx="80" cy="80" r="66"/></clipPath>
-        <circle cx="80" cy="80" r="66" fill="url(#gRice)"/>${grains(80,80,66,66,150,c)}
-        <circle cx="80" cy="80" r="66" fill="none" stroke="rgba(90,60,40,.15)" stroke-width="10" opacity=".6"/>
-        <circle cx="104" cy="108" r="52" fill="rgba(110,40,30,.22)" clip-path="url(#${c})" filter="url(#fSoft)"/>
-        ${Array.from({length:12},()=>`<ellipse cx="${R(30,130).toFixed(0)}" cy="${R(30,130).toFixed(0)}" rx="1.8" ry="1.1" fill="#2a221a" opacity=".7"/>`).join('')}</svg>`;
-    },
-    roe(){
-      return `<svg viewBox="0 0 140 110">${shadow(70,94,56,9)}
-        <path d="M18,80 C20,56 120,56 122,80 C122,98 18,98 18,80Z" fill="#14150f"/>
-        <path d="M22,78 C24,60 116,60 118,78" fill="#1f211a"/>
-        <g>${roeBalls(70,62,46,22,60,5,7)}</g></svg>`;
-    },
-    rose(){
-      let s = `<svg viewBox="0 0 200 200">${shadow(100,168,70,12,.45)}`;
-      for(let k=4;k>=0;k--){
-        const n = 4 + k*2, rad = 10 + k*13, rx = 20 + k*9, ry = 12 + k*6;
-        for(let i=0;i<n;i++){
-          const a = (i/n)*360 + k*23;
-          const t = a*Math.PI/180;
-          const x = 100 + Math.cos(t)*rad*.9, y = 96 + Math.sin(t)*rad*.72;
-          const light = k%2 ? 'url(#gSalmon)' : '#f46b3c';
-          s += `<g transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx}" ry="${ry}" fill="${light}" stroke="#ffcdb6" stroke-width="2" stroke-opacity=".75"/><path d="M${(x-rx*.6).toFixed(1)},${y.toFixed(1)} Q${x.toFixed(1)},${(y-ry*.8).toFixed(1)} ${(x+rx*.6).toFixed(1)},${y.toFixed(1)}" stroke="#ffe2d4" stroke-width="2.5" fill="none" opacity=".6"/></g>`;
-        }
-      }
-      return s + `<circle cx="100" cy="94" r="7" fill="#c9431f"/><path d="M93,92 q7,-8 14,0" stroke="#ffd2bd" stroke-width="2" fill="none"/></svg>`;
-    },
-    ginger(){
-      let s = `<svg viewBox="0 0 130 90">${shadow(65,76,50,8,.4)}`;
-      for(let i=0;i<7;i++){ const x = 30+i*11, r = -40+i*12; s += `<ellipse cx="${x}" cy="${52-Math.sin(i/6*Math.PI)*12}" rx="30" ry="15" transform="rotate(${r} ${x} 52)" fill="url(#gGinger)" stroke="#fff0ea" stroke-width="1.5" opacity=".92"/>`; }
-      return s + '</svg>';
-    },
-    wasabi(){
-      return `<svg viewBox="0 0 100 80">${shadow(50,66,36,7,.45)}
-        <path d="M16,60 C10,40 30,20 48,22 C58,10 80,18 82,36 C94,46 86,64 70,64 C54,70 26,70 16,60Z" fill="url(#gWasabi)"/>
-        <path d="M30,38 C38,28 52,26 60,32" stroke="#eaf5b6" stroke-width="3" fill="none" opacity=".7"/>
-        ${Array.from({length:14},()=>`<circle cx="${R(22,78).toFixed(0)}" cy="${R(32,62).toFixed(0)}" r="1" fill="#4b6418" opacity=".6"/>`).join('')}</svg>`;
-    },
     plate(){
       const top = 'M78,52 Q80,30 110,28 L494,28 Q522,30 526,52 L580,176 Q588,204 556,206 L44,206 Q12,204 20,176 Z';
       return `<svg viewBox="0 0 600 260">
@@ -444,26 +278,31 @@ svg{display:block}
         <path d="M84,46 Q86,32 112,31 L492,31 Q518,32 522,46" fill="none" stroke="#ff3a3a" stroke-opacity=".45" stroke-width="2.5"/>
         <path d="M22,178 Q16,202 46,204 L554,204 Q584,202 578,178" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/></svg>`;
     }
+
   };
 
-  /* ================= Montagem das peças ================= */
-  // f = posição final (centro, fração do palco) | w = largura (fração) | a = ângulo na órbita | os = escala na órbita
+  /* ================= Peças (fotos recortadas) ================= */
+  // A foto final "travessa.webp" ocupa TW (fração da largura do palco), centrada em x=.5 / y=TCY.
+  // Cada peça voa para o ponto equivalente dela dentro da travessa (tx,ty em fração da foto) e,
+  // ao chegar, a foto da travessa completa aparece por cima em cross-fade.
+  const TW = .9, TCY = .585, TRATIO = 685/1278, SRATIO = .92;
+  const TH = TW*TRATIO/SRATIO, TY0 = TCY - TH/2;
+  const at = (tx, ty) => [.5 + (tx - .5)*TW, TY0 + ty*TH];
+
+  // src | t = [tx,ty,largura na travessa] | a = ângulo na órbita | ow = largura na órbita (fração do palco)
   const DEF = [
-    {k:'uramaki', f:[.36,.505], w:.21, rot:-4,  a:300, os:0.84, spin:.6},
-    {k:'uramaki', f:[.57,.49],  w:.21, rot:3,   a:20,  os:0.80, spin:-.5},
-    {k:'hosomaki',f:[.76,.55],  w:.17, rot:6,   a:80,  os:0.92,  spin:.8},
-    {k:'tuna',    f:[.18,.595], w:.21, rot:-14, a:220, os:0.88, spin:-.7},
-    {k:'roe',     f:[.30,.665], w:.15, rot:0,   a:165, os:0.97, spin:.4},
-    {k:'rose',    f:[.52,.635], w:.19, rot:0,   a:0,   os:1,   r:0, spin:.25},
-    {k:'sashimi', f:[.76,.665], w:.25, rot:-8,  a:120, os:0.82,  spin:-.6},
-    {k:'nigiri',  f:[.60,.75],  w:.29, rot:4,   a:340, os:0.78, spin:.7},
-    {k:'ginger',  f:[.88,.72],  w:.12, rot:8,   a:50,  os:1.00,  spin:-.9},
-    {k:'wasabi',  f:[.13,.72],  w:.08, rot:0,   a:250, os:1.00,  spin:.9},
-    {k:'hosomaki',f:[.44,.79],  w:.15, rot:-6,  a:195, os:0.92,  spin:-.8, blur:3},
-    // ingredientes que se "fundem" no nigiri da frente
-    {k:'fillet',  f:[.33,.76],  w:.3,  rot:-12, a:265, os:0.77, spin:.3, melt:true, start:{x:.58,y:.34,s:2.1,blur:5}},
-    {k:'riceball',f:[.33,.80],  w:.16, rot:0,   a:110, os:0.82,  spin:-.4, melt:true, start:{x:.86,y:.30,s:1.7,blur:3}},
-    {k:'nigiri',  f:[.32,.765], w:.29, rot:-6,  isBorn:true}
+    {src:'uramaki',       t:[.34,.25,.15], a:300, ow:.19, spin:.5},
+    {src:'maki',          t:[.45,.15,.14], a:20,  ow:.18, spin:-.45},
+    {src:'uramaki',       t:[.57,.21,.15], a:75,  ow:.16, spin:.6, blur:2},
+    {src:'maki',          t:[.44,.34,.17], a:200, ow:.17, spin:-.6},
+    {src:'nigiri',        t:[.14,.43,.27], a:140, ow:.24, spin:.4},
+    {src:'nigiri',        t:[.26,.56,.28], a:235, ow:.2,  spin:-.5},
+    {src:'nigiri',        t:[.37,.68,.29], a:340, ow:.25, spin:.35},
+    {src:'ovas',          t:[.45,.12,.17], a:165, ow:.16, spin:-.7},
+    {src:'rosa-salmao',   t:[.61,.44,.27], a:0,   ow:.3,  r:0, spin:.15},
+    // close-up inicial (como no vídeo): filé e bolinha de arroz grandes, desfocados
+    {src:'salmao-file',   t:[.70,.74,.3],  a:265, ow:.2,  spin:.3,  start:{x:.55, y:.4, w:.72, blur:6}},
+    {src:'arroz-bolinha', t:[.37,.74,.14], a:110, ow:.15, spin:-.4, start:{x:.88, y:.26, w:.38, blur:3}},
   ];
 
   const stage = document.getElementById('stage');
@@ -471,16 +310,28 @@ svg{display:block}
   const steamEl = document.getElementById('steam');
   document.getElementById('plate').innerHTML = ART.plate();
 
+  const platter = document.createElement('img');
+  platter.className = 'platter-img';
+  platter.src = 'img/travessa.webp';
+  platter.alt = '';
+  Object.assign(platter.style, {width:(TW*100)+'%', top:(TY0*100)+'%'});
+  inner.insertBefore(platter, steamEl);
+
   const pieces = DEF.map(d => {
-    const el = document.createElement('div');
-    el.className = 'piece' + (d.melt ? ' melt' : '');
-    el.innerHTML = ART[d.k]();
-    el.style.width = (d.w*100) + '%';
+    const el = document.createElement('img');
+    el.className = 'piece';
+    el.src = 'img/' + d.src + '.webp';
+    el.alt = '';
+    el.decoding = 'async';
+    const [fx, fy] = at(d.t[0], d.t[1]);
+    const w = d.t[2]*TW;
+    el.style.width = (w*100) + '%';
     inner.insertBefore(el, steamEl);
-    return Object.assign({el, e:0, c:0, b:0, fade:0}, d);
+    return Object.assign({}, d, {el, e:0, c:0, fade:0, f:[fx, fy], w, rot:0, os:d.ow/w,
+      start: d.start && {x:d.start.x, y:d.start.y, s:d.start.w/w, blur:d.start.blur}});
   });
 
-  const ORB = {cx:.5, cy:.47, r:.4, spin:0};
+  const ORB = {cx:.5, cy:.45, r:.39, spin:0};
   let W = 0, H = 0;
   const measure = () => { const b = stage.getBoundingClientRect(); W = b.width; H = b.height; };
   measure();
@@ -488,27 +339,22 @@ svg{display:block}
   function render(){
     for(const p of pieces){
       const fx = p.f[0]*W, fy = p.f[1]*H;
-      let x, y, s, rot, o, blur = 0;
-      if(p.isBorn){
-        x = fx; y = fy; s = .55 + .45*p.b; rot = p.rot; o = Math.min(1, p.b);
-      } else {
-        const ang = (p.a + ORB.spin) * Math.PI/180;
-        const rr = (p.r === 0 ? 0 : ORB.r);
-        const ox = ORB.cx*W + Math.cos(ang)*rr*W, oy = ORB.cy*H + Math.sin(ang)*rr*H*.92;
-        // ponto de partida: fora da órbita (ou close-up para os ingredientes)
-        let sx, sy, s0;
-        if(p.start){ sx = p.start.x*W; sy = p.start.y*H; s0 = p.start.s; }
-        else { const a0 = ang - .9; const r0 = rr ? rr*1.75 : 0; sx = ORB.cx*W + Math.cos(a0)*r0*W; sy = ORB.cy*H + Math.sin(a0)*r0*H; s0 = p.r===0 ? .2 : p.os*.6; }
-        const e = p.e, c = p.c;
-        const px = sx + (ox - sx)*e, py = sy + (oy - sy)*e;
-        x = px + (fx - px)*c; y = py + (fy - py)*c;
-        const so = s0 + (p.os - s0)*e;
-        s = so + (1 - so)*c;
-        const tumble = ORB.spin * p.spin + (p.rot0 || 0);
-        rot = tumble + (p.rot - tumble)*c;
-        o = Math.min(1, e*1.6) * (1 - p.fade);
-        blur = ((p.start ? p.start.blur : (p.blur||0)) * (1 - e) + (p.blur||0)*e) * (1 - c);
-      }
+      const ang = (p.a + ORB.spin) * Math.PI/180;
+      const rr = (p.r === 0 ? 0 : ORB.r);
+      const ox = ORB.cx*W + Math.cos(ang)*rr*W, oy = ORB.cy*H + Math.sin(ang)*rr*H*.92;
+      // ponto de partida: fora da órbita (ou close-up para os ingredientes)
+      let sx, sy, s0;
+      if(p.start){ sx = p.start.x*W; sy = p.start.y*H; s0 = p.start.s; }
+      else { const a0 = ang - .9; const r0 = rr ? rr*1.8 : 0; sx = ORB.cx*W + Math.cos(a0)*r0*W; sy = ORB.cy*H + Math.sin(a0)*r0*H; s0 = p.r===0 ? p.os*.3 : p.os*.55; }
+      const e = p.e, c = p.c;
+      const px = sx + (ox - sx)*e, py = sy + (oy - sy)*e;
+      const x = px + (fx - px)*c, y = py + (fy - py)*c;
+      const so = s0 + (p.os - s0)*e;
+      const s = so + (1 - so)*c;
+      const tumble = ORB.spin * p.spin + (p.rot0 || 0);
+      const rot = tumble + (p.rot - tumble)*c;
+      const o = Math.min(1, e*1.6) * (1 - p.fade);
+      const blur = ((p.start ? p.start.blur : (p.blur||0)) * (1 - e) + (p.blur||0)*e) * (1 - c);
       const st = p.el.style;
       st.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(3)})`;
       st.opacity = o.toFixed(3);
@@ -516,7 +362,7 @@ svg{display:block}
       st.zIndex = 10 + Math.round(y);
     }
   }
-  pieces.forEach(p => p.rot0 = R(-50,50));
+  pieces.forEach(p => p.rot0 = R(-35,35));
 
   window.addEventListener('resize', () => { measure(); render(); });
 
@@ -564,7 +410,7 @@ svg{display:block}
   /* ================= Animação de entrada (GSAP) ================= */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const showFinal = () => {
-    pieces.forEach(p => { p.e = 1; p.c = 1; p.b = 1; p.fade = p.melt ? 1 : 0; });
+    pieces.forEach(p => { p.e = 1; p.c = 1; p.fade = 1; });
     document.body.classList.add('static');
     render();
     steamEl.classList.add('on');
@@ -574,9 +420,8 @@ svg{display:block}
   if(!window.gsap || reduce){ showFinal(); return; }
 
   const g = window.gsap;
-  const normal = pieces.filter(p => !p.melt && !p.isBorn);
-  const melt = pieces.filter(p => p.melt);
-  const bornP = pieces.filter(p => p.isBorn);
+  const closeup = pieces.filter(p => p.start);
+  const normal = pieces.filter(p => !p.start);
 
   const soy = document.getElementById('soyPath'), soy2 = document.getElementById('soyPath2');
   [soy, soy2].forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
@@ -587,7 +432,7 @@ svg{display:block}
 
   g.ticker.add(render);
 
-  const tl = g.timeline({delay:.2, onComplete(){
+  const tl = g.timeline({paused:true, delay:.15, onComplete(){
     g.ticker.remove(render); render();
     // vida contínua: travessa flutuando
     g.to(inner, {y:-7, duration:2.8, ease:'sine.inOut', yoyo:true, repeat:-1});
@@ -597,7 +442,7 @@ svg{display:block}
   tl.to(ORB, {spin:150, duration:2.9, ease:'power2.out'}, 0);
   tl.to('#smoke', {opacity:1, duration:1.2}, 0);
   // fase 1 — ingredientes entram e orbitam
-  tl.to(melt, {e:1, duration:1.1, ease:'power3.out', stagger:.08}, 0);
+  tl.to(closeup, {e:1, duration:1.15, ease:'power3.out', stagger:.08}, 0);
   tl.to(normal, {e:1, duration:1.0, ease:'power3.out', stagger:{each:.045, from:'random'}}, .12);
   tl.to(soy, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}, .3);
   tl.to(soy2, {strokeDashoffset:0, duration:.8, ease:'power2.out'}, .7);
@@ -615,12 +460,20 @@ svg{display:block}
   tl.to('#soyRing', {opacity:0, scale:.85, duration:.9, ease:'power2.in', transformOrigin:'50% 50%'}, 1.4);
   tl.fromTo('#plate', {opacity:0, y:40, scale:.86}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power3.out'}, 1.25);
   tl.to('#rimlight', {opacity:1, duration:1.2}, 1.5);
-  tl.to(melt, {c:1, duration:1.1, ease:'power3.inOut', stagger:.06}, 1.1);
-  tl.to(normal, {c:1, duration:1.25, ease:'power3.inOut', stagger:{each:.05, from:'random'}}, 1.2);
-  tl.to(melt, {fade:1, duration:.35, ease:'power1.in'}, 2.05);
-  tl.to(bornP, {b:1, duration:.6, ease:'back.out(1.7)'}, 2.08);
+  tl.to(pieces, {c:1, duration:1.2, ease:'power3.inOut', stagger:{each:.05, from:'random'}}, 1.1);
+  // a travessa completa assume no lugar das peças
+  g.set(platter, {xPercent:-50});
+  tl.fromTo(platter, {opacity:0, scale:.95, y:10}, {opacity:1, scale:1, y:0, duration:.65, ease:'power2.out'}, 2.05);
+  tl.to(pieces, {fade:1, duration:.4, ease:'power1.in', stagger:{each:.02, from:'random'}}, 2.15);
   tl.to('#smoke', {opacity:.35, duration:1}, 2);
-  tl.add(() => steamEl.classList.add('on'), 2.2);
+  tl.add(() => steamEl.classList.add('on'), 2.3);
+
+  // aguarda as fotos (máx. 3 s) antes de iniciar
+  const imgs = [platter, ...pieces.map(p => p.el)];
+  Promise.race([
+    Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+    new Promise(r => setTimeout(r, 3000))
+  ]).then(() => { measure(); tl.play(); });
 
   // partículas flutuando em loop
   drops.forEach(d => {
