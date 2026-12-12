@@ -204,6 +204,71 @@ svg{display:block}
   .card-body h3{font-size:1.25rem}
 }
 
+
+/* ---------- Ambiente ---------- */
+.ambient{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;overflow:hidden;background:#070606;
+  padding:clamp(140px,14vw,200px) var(--gutter)}
+.amb-bg{position:absolute;inset:-12% 0;z-index:0;will-change:transform}
+.amb-photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.amb-photo.ok{opacity:1}
+/* cena de reserva (sem foto): salão escuro com ripas de madeira e lanternas */
+.amb-scene{position:absolute;inset:0;
+  background:
+    radial-gradient(14% 22% at 72% 30%,rgba(255,70,40,.55),transparent 70%),
+    radial-gradient(10% 16% at 88% 24%,rgba(255,90,50,.45),transparent 70%),
+    radial-gradient(8% 12% at 58% 22%,rgba(255,80,40,.3),transparent 70%),
+    radial-gradient(60% 50% at 75% 60%,rgba(120,10,16,.45),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 2px,transparent 2px 26px),
+    linear-gradient(180deg,#1a0c0b 0%,#120807 55%,#0a0505 100%)}
+.amb-scene::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.65)),repeating-linear-gradient(90deg,#1c100e 0 90px,#160c0b 90px 92px);opacity:.9}
+.amb-scene i{position:absolute;width:var(--s);aspect-ratio:1/1.35;border-radius:46% 46% 42% 42%;
+  background:radial-gradient(circle at 50% 45%,#ffb27a 0,#ff4a2a 28%,#a0101a 62%,rgba(80,0,8,0) 72%);
+  box-shadow:0 0 60px 20px rgba(255,60,30,.25);animation:flicker 4s ease-in-out infinite alternate}
+.amb-scene i::before{content:"";position:absolute;left:50%;top:-30%;width:1px;height:30%;background:rgba(255,200,170,.25)}
+@keyframes flicker{0%{opacity:.85;filter:brightness(1)}50%{opacity:1;filter:brightness(1.15)}100%{opacity:.9;filter:brightness(.95)}}
+.amb-scene b{position:absolute;right:8%;top:14%;font-family:'Noto Serif JP',serif;font-weight:600;font-size:clamp(5rem,11vw,11rem);
+  writing-mode:vertical-rl;color:rgba(255,220,200,.05);letter-spacing:.1em}
+.ambient::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,6,6,.96) 0%,rgba(7,6,6,.82) 32%,rgba(7,6,6,.25) 62%,rgba(7,6,6,.05) 100%),
+    radial-gradient(120% 90% at 60% 50%,transparent 50%,rgba(0,0,0,.6) 100%)}
+.amb-content{position:relative;z-index:2;max-width:680px}
+.amb-content .sec-title{white-space:nowrap}
+.amb-content .sec-title{color:var(--cream)}
+.amb-content p{font-size:.95rem;line-height:1.7;color:rgba(245,234,217,.8);margin-bottom:34px;max-width:380px}
+.wave-t,.wave-bt{position:absolute;left:0;right:0;width:100%;height:clamp(60px,8vw,120px);z-index:3;pointer-events:none}
+.wave-t{top:-1px}
+.wave-bt{bottom:-1px}
+
+/* ---------- Delivery ---------- */
+.delivery{position:relative;background:var(--black);padding:clamp(70px,9vw,130px) var(--gutter) clamp(90px,10vw,150px);
+  display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(40px,6vw,100px);overflow:hidden}
+.dl-visual{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.dl-visual::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,30,43,.4),transparent);filter:blur(40px)}
+.dl-blob{position:absolute;inset:0;clip-path:url(#blobClip);-webkit-clip-path:url(#blobClip);animation:blobFloat 7s ease-in-out infinite alternate}
+.dl-blob img{width:100%;height:100%;object-fit:cover;object-position:84% 62%;transform:scale(1.35);transform-origin:84% 62%;transition:transform 1.2s var(--ease)}
+.dl-visual:hover .dl-blob img{transform:scale(1.42)}
+.dl-ring{position:absolute;inset:-3%;width:106%;height:106%;fill:none;stroke:rgba(232,30,43,.35);stroke-width:.004;stroke-dasharray:.02 .015;animation:spin 40s linear infinite;transform-origin:50% 50%}
+@keyframes blobFloat{to{transform:translateY(-10px) rotate(-1.5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dl-copy .sec-title{color:var(--cream);margin-top:18px}
+.dl-copy>p{font-size:.95rem;line-height:1.7;color:rgba(245,234,217,.78);max-width:420px}
+.dl-perks{list-style:none;display:flex;gap:clamp(18px,3vw,40px);margin:34px 0 38px}
+.dl-perks li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;font-size:.78rem;color:#efe6dd;line-height:1.4;max-width:96px}
+.dl-perks .perk-ico{width:46px;height:46px}
+.dl-perks .perk-ico svg{width:20px;height:20px}
+.dl-note{margin-top:16px;font-size:.75rem;color:rgba(245,234,217,.45)}
+
+@media (max-width:980px){
+  .ambient{min-height:auto;padding:150px var(--gutter) 160px}
+  .ambient::after{background:linear-gradient(180deg,rgba(7,6,6,.55) 0%,rgba(7,6,6,.85) 60%,rgba(7,6,6,.95) 100%)}
+  .delivery{grid-template-columns:1fr;gap:40px}
+  .dl-visual{max-width:420px}
+}
+@media (max-width:480px){
+  .dl-perks{gap:14px;justify-content:space-between}
+}
+
 /* sem JS/GSAP ou movimento reduzido: mostra composição final */
 .static .plate,.static .rimlight,.static .platter-img{opacity:1!important}
 .static .piece{opacity:0!important}
@@ -238,7 +303,7 @@ svg{display:block}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .steam i,.smoke i,.hero-video.held video{animation:none}
+  .steam i,.smoke i,.hero-video.held video,.amb-scene i,.dl-blob,.dl-ring{animation:none}
 }
 </style>
 </head>
@@ -374,9 +439,46 @@ svg{display:block}
       <path fill="#0A0A0A" d="M0,70 C180,40 330,34 520,58 C700,80 860,96 1040,78 C1200,62 1320,40 1440,52 L1440,120 L0,120 Z"/>
     </svg>
   </section>
-  <section class="stub" id="experiencia" style="border-top:0"><span class="eyebrow">Nosso espaço</span><h2>Ambiente<br>que conecta</h2><p>Etapa 3 — em breve</p></section>
-  <section class="stub" id="sobre"><span class="eyebrow">Delivery</span><h2>Delivery<br>e retirada</h2><p>Em breve</p></section>
-  <section class="stub" id="contato"><span class="eyebrow">Viva essa experiência</span><h2>Faça sua<br>reserva</h2><p>Em breve</p></section>
+  <!-- ========== AMBIENTE ========== -->
+  <section class="ambient" id="experiencia">
+    <div class="amb-bg" id="ambBg" aria-hidden="true">
+      <div class="amb-scene"><i style="--s:clamp(34px,4vw,60px);left:70%;top:22%"></i><i style="--s:clamp(26px,3vw,46px);left:86%;top:16%;animation-delay:-1.3s"></i><i style="--s:clamp(20px,2.2vw,34px);left:57%;top:17%;animation-delay:-2.6s"></i><b>寿司</b></div>
+      <div class="amb-photo" id="ambPhoto"></div>
+    </div>
+    <svg class="wave-t" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#0A0A0A" d="M0,0 L1440,0 L1440,40 C1260,70 1100,84 900,62 C700,40 520,30 330,52 C200,66 90,70 0,58 Z"/></svg>
+    <div class="amb-content">
+      <span class="eyebrow reveal">Nosso espaço</span>
+      <h2 class="sec-title reveal" style="--d:.08s">Ambiente<br>que conecta</h2>
+      <p class="reveal" style="--d:.16s">Um lugar pensado para você viver momentos especiais, com uma atmosfera única e acolhedora.</p>
+      <a href="#contato" class="btn reveal" style="--d:.24s">Conheça nosso espaço <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <svg class="wave-bt" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#0A0A0A" d="M0,74 C160,48 320,40 500,60 C690,82 860,98 1050,80 C1210,64 1330,46 1440,56 L1440,120 L0,120 Z"/></svg>
+  </section>
+
+  <!-- ========== DELIVERY ========== -->
+  <section class="delivery" id="sobre">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <clipPath id="blobClip" clipPathUnits="objectBoundingBox">
+        <path d="M.52,.03 C.71,.01 .9,.1 .96,.3 C1.02,.5 .95,.7 .83,.84 C.71,.97 .52,1 .34,.96 C.16,.92 .03,.8 .01,.6 C-.01,.4 .06,.22 .2,.12 C.3,.05 .41,.04 .52,.03 Z"/>
+      </clipPath>
+    </svg>
+    <div class="dl-visual reveal">
+      <svg class="dl-ring" viewBox="0 0 1 1" aria-hidden="true"><circle cx=".5" cy=".5" r=".49"/></svg>
+      <div class="dl-blob"><img src="img/hero-final.webp" alt="Uramakis, nigiris e rosa de salmão do Hadok Sushi" loading="lazy"></div>
+    </div>
+    <div class="dl-copy">
+      <span class="eyebrow reveal">Peça em casa</span>
+      <h2 class="sec-title reveal" style="--d:.08s">Delivery<br>e retirada</h2>
+      <p class="reveal" style="--d:.16s">Peça pelo app Pede.ai e receba em casa, ou retire no restaurante.</p>
+      <ul class="dl-perks">
+        <li class="reveal" style="--d:.2s"><span class="perk-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-6h4l1 6"/><path d="M9 7h3l2 4"/><path d="M15 7h2"/></svg></span>Entrega rápida</li>
+        <li class="reveal" style="--d:.28s"><span class="perk-ico"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>Embalagem segura</li>
+        <li class="reveal" style="--d:.36s"><span class="perk-ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Qualidade garantida</li>
+      </ul>
+      <a href="#" data-pedeai target="_blank" rel="noopener" class="btn reveal" style="--d:.42s">Pedir no Pede.ai <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </section>
+  <section class="stub" id="contato" style="border-top:0"><span class="eyebrow">Viva essa experiência</span><h2>Faça sua<br>reserva</h2><p>Em breve</p></section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -734,6 +836,28 @@ svg{display:block}
     tabsEl.scrollTo({left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth)/2, behavior:'smooth'});
     paint(true);
   });
+
+
+  /* ---- Ambiente: usa a foto real se existir (img/ambiente.webp) + parallax ---- */
+  const ambPhoto = document.getElementById('ambPhoto');
+  const probe = new Image();
+  probe.onload = () => { ambPhoto.style.backgroundImage = 'url(img/ambiente.webp)'; ambPhoto.classList.add('ok'); };
+  probe.src = 'img/ambiente.webp';
+  const ambBg = document.getElementById('ambBg');
+  const amb = document.getElementById('experiencia');
+  if(!reduce){
+    let tick = false;
+    const para = () => {
+      const r = amb.getBoundingClientRect();
+      if(r.bottom > 0 && r.top < innerHeight){
+        const prog = (r.top + r.height/2 - innerHeight/2) / (innerHeight + r.height);   // -0.5 .. 0.5
+        ambBg.style.transform = `translate3d(0,${(prog * -16).toFixed(2)}%,0)`;
+      }
+      tick = false;
+    };
+    addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(para); } }, {passive:true});
+    para();
+  }
 
   /* ---- revelar ao rolar ---- */
   const io = new IntersectionObserver(es => es.forEach(en => {
