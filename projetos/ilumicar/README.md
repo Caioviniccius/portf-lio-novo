@@ -52,7 +52,7 @@ js/
 
 ## Comportamentos
 
-- A intro roda ao abrir a página no topo. É pulada com o botão "Pular intro", Esc ou rolando,
+- A intro roda ao abrir a página no topo. Dura uns 4 s e termina na hora com Esc ou ao rolar a página,
   e não roda quando a pessoa prefere menos movimento, chega por um link direto (ex.: `#produtos`)
   ou recarrega no meio da página. Sem JavaScript, a página aparece normalmente.
 - Os filtros do catálogo ficam na URL (`?tipo=farol&encaixe=H4&busca=canbus&ordem=menor-preco`),
