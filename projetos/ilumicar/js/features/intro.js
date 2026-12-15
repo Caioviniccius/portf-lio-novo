@@ -2,7 +2,7 @@
  * Intro do hero: tela escura, os faróis acendem piscando como xenônio,
  * a luz revela o carro, os tubos de luz da garagem ligam e o título acende.
  *
- * Tudo roda numa única linha do tempo (lib/timeline.js). "Pular", Esc,
+ * Tudo roda numa única linha do tempo (lib/timeline.js). Esc,
  * rolar a página ou preferir menos movimento levam direto ao estado final.
  * O estado final é exatamente o do CSS sem a classe .intro-pending, então
  * no fim os estilos inline são apagados sem nenhum salto visual.
@@ -97,7 +97,6 @@ export async function runIntro() {
   const tubes = $$('[data-hero-tubes]', hero);
   const title = $('[data-hero-title]', hero);
   const fades = $$('[data-hero-fade]', hero);
-  const skip = $('[data-intro-skip]', hero);
 
   const chars = splitTitle(title);
   await Promise.all([imageReady(car), pageVisible()]);
@@ -183,12 +182,10 @@ export async function runIntro() {
   // Cabeçalho e botão do WhatsApp entram pela transição do próprio CSS.
   tl.call(3450, () => root.classList.remove('intro-pending'));
 
-  // ---------- pular ----------
+  // ---------- pular (Esc ou rolar a página) ----------
   const controller = new AbortController();
   const { signal } = controller;
   const skipNow = () => { tl.finish(); };
-  skip.hidden = false;
-  skip.addEventListener('click', skipNow, { signal });
   window.addEventListener('keydown', (event) => { if (event.key === 'Escape') skipNow(); }, { signal });
   window.addEventListener('wheel', skipNow, { signal, passive: true });
   window.addEventListener('touchmove', skipNow, { signal, passive: true });
@@ -197,9 +194,6 @@ export async function runIntro() {
 
   // ---------- limpeza: volta tudo para o CSS ----------
   controller.abort();
-  const skipHadFocus = document.activeElement === skip;
-  skip.hidden = true;
-  if (skipHadFocus) $('.hero__actions .btn', hero)?.focus({ preventScroll: true });
   root.classList.remove('intro-pending');
   touched.forEach((node) => {
     INLINE_PROPS.forEach((prop) => node.style.removeProperty(prop));

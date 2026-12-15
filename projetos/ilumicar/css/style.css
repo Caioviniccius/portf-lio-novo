@@ -441,17 +441,6 @@ p { text-wrap: pretty; }
 .hero__tubes--left { left: 0; background: linear-gradient(90deg, #000 78%, transparent); }
 .hero__tubes--right { right: 0; background: linear-gradient(270deg, #000 78%, transparent); }
 
-.hero__skip {
-  position: absolute; right: var(--gutter); top: 16px; z-index: 5;
-  padding: 10px 16px; border-radius: 999px;
-  border: 1px solid rgba(238, 241, 245, 0.25);
-  background: rgba(0, 0, 0, 0.5);
-  color: var(--muted); font-size: 0.85rem; font-weight: 600;
-  transition: color 0.2s, border-color 0.2s;
-}
-.hero__skip:hover { color: var(--text); border-color: var(--text); }
-.hero__skip[hidden] { display: none; }
-
 /* estado inicial da intro (só com JS; html.intro-pending é posto no <head>) */
 .intro-pending .site-header { opacity: 0; transform: translateY(-100%); }
 .intro-pending .hero__car { opacity: 0; }

@@ -4,7 +4,7 @@
  * Cada trilha recebe o progresso (0 a 1) já com easing aplicado.
  * Uma trilha só é desenhada a partir do seu início, então trilhas que
  * mexem na mesma propriedade em momentos diferentes não brigam.
- * finish() leva tudo ao estado final na mesma hora (usado pelo "Pular").
+ * finish() leva tudo ao estado final na mesma hora (usado quando a pessoa aperta Esc ou rola a página).
  */
 export const ease = {
   linear: (t) => t,
