@@ -1,0 +1,7 @@
+# Material gerado de novo pelos scripts (capturas, áudio, renders)
+.skillpath
+node_modules/
+out/
+*/assets/shots/
+*/audio/*.wav
+*/audio/stems/
