@@ -16,7 +16,7 @@ const SAFE = FORMAT.safe;                // 72..1008 x 250..1490 no 9x16
 const X0 = SAFE.x;
 
 // Fim do vídeo: @ e site da loja. null = mostra "Link na bio".
-const END = { handle: null, site: null };
+const END = { handle: '@ilumicar_', site: 'ilumicar.vercel.app' };
 
 // Acentos visuais (o som já está na trilha: audio/score.py). [beat, rótulo, sfx]
 const HITS = [
@@ -605,8 +605,15 @@ function sceneEnd(ctx, u, IMG) {
     ctx.save(); ctx.globalAlpha = clamp(a3 * 1.4);
     const y = 1330 + (1 - a3) * 30;
     if (END.handle) {
-      text(ctx, END.handle, 540, y, font(78, 800, DISPLAY), C.text, 'center');
-      if (END.site) text(ctx, END.site, 540, y + 64, font(40, 600, UI), C.muted, 'center');
+      text(ctx, END.handle, 540, y, font(104, 800, DISPLAY), C.text, 'center', 1);
+      // traço vermelho que abre do centro, separando @ e site
+      const rp = E.outCubic(prog(u, 55.3, 56.3));
+      ctx.fillStyle = C.red; ctx.fillRect(540 - 90 * rp, y + 34, 180 * rp, 6);
+      if (END.site) {
+        const a4 = springU(u, 55.6, SPRING.gentle);
+        ctx.globalAlpha = clamp(a3 * 1.4) * clamp(a4 * 1.4);
+        text(ctx, END.site, 540, y + 108 + (1 - a4) * 20, font(46, 600, UI), C.xenon, 'center');
+      }
     } else {
       ctx.font = font(44, 700, UI);
       const tw = ctx.measureText('Peça pelo WhatsApp  ·  link na bio').width + 80;
