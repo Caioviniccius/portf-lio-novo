@@ -19,3 +19,12 @@ Piores três:
 1. [beats 52-53, 1-2] Varredura da logo deixava um retângulo de luz com bordas duras -> parece defeito -> máscara de borda suave + brilho correndo na linha vermelha da própria logo.
 2. [beats 30-40] Lavagem repetia o enquadramento de 3/4 da abertura e o brilho quase não aparecia -> parecia a mesma cena -> enquadramento lateral (perfil do carro), faixa de luz 2x mais forte com véu leve; gotas desenhadas removidas (pareciam efeito barato).
 3. [beats 39.5-40.5] Transição para o celular mostrava uma borda dura no meio da tela -> empurrão completo (as duas cenas andam juntas).
+
+## Round 3 (arquivo final codificado)
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   8    |    8    |   9   |  8   |  8  |
+
+Conferido no final.mp4: 1080x1920, 60 fps, yuv420p, 30,0 s, AAC 48 kHz, -14,1 LUFS, pico -1,3 dBTP.
+Sincronia: 5 de 6 marcações a menos de 10 ms de um ataque na trilha; a do beat 0 não aparece porque o detector não vê ataque no primeiro instante do áudio (o pulso grave está lá).
+O que ainda daria pra melhorar: fotos do antes/depois em resolução maior (as do site têm 640 px e ficam um pouco suaves), e fotos reais de uma lavagem para a cena 4.
+Veredito: PRONTO.
