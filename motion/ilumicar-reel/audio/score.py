@@ -73,8 +73,10 @@ PHRASES = [
     (9.02, 13.28, 20),  # Farol amarelado? ...
     (13.28, 18.39, 30), # E agora tem lavagem: ...
     (18.39, 22.10, 41), # Escolha no site, ...
-    (22.10, 24.92, 52), # IlumiCar. Campo Formoso, Bahia.
 ]
+# Fala final regravada (mesma voz e modelo): "IlumiCar. Centro Automotivo." -> audio/vo/endA.mp3
+END_TAKE = ("endA.mp3", 0.0, 2.64, 52, -0.8)   # arquivo, corte inicial, corte final, beat alvo, ajuste em dB
+WORDS_END = [("IlumiCar.", 0, 1), ("Centro", 1.2, 1.52), ("Automotivo.", 1.6, 2.72)]
 
 
 def speech_onset(x, a, b, thresh_db=-38):
@@ -97,22 +99,26 @@ def compress(x, thresh_db=-20, ratio=2.5, attack=0.005, release=0.09, makeup_db=
 
 
 def build_vo():
-    take, _ = librosa.load(HERE / "vo" / "takeA.mp3", sr=SR, mono=True)
-    take = filt(take, "highpass", 85)
-    take = compress(take)
+    def load(name, db=0.0):
+        x, _ = librosa.load(HERE / "vo" / name, sr=SR, mono=True)
+        return compress(filt(x, "highpass", 85) * 10 ** (db / 20))
+
+    take = load("takeA.mp3")
+    end_name, ea, eb, ebeat, edb = END_TAKE
+    end = load(end_name, edb)
     out = np.zeros(int(DUR * SR) + SR)
     words, placed = [], []
-    for a, b, beat in PHRASES:
-        on = speech_onset(take, a, b)
+    for a, b, beat, src, wl in [(a, b, bt, take, WORDS_A) for a, b, bt in PHRASES] + [(ea, eb, ebeat, end, WORDS_END)]:
+        on = speech_onset(src, a, b)
         shift = beat * P - on
-        seg = take[int(a * SR):int(b * SR)].copy()
+        seg = src[int(a * SR):int(b * SR)].copy()
         f = int(0.012 * SR)
         seg[:f] *= np.linspace(0, 1, f)
         seg[-f:] *= np.linspace(1, 0, f)
         s = int(round((a + shift) * SR))
         out[s:s + len(seg)] += seg
         placed.append((round(a + shift, 3), round(b + shift, 3), round(beat * P, 3)))
-        for w, ws, we in WORDS_A:
+        for w, ws, we in wl:
             if a <= ws < b:
                 words.append({"w": w, "t0": round(ws + shift, 3), "t1": round(we + shift, 3)})
     print("frases (início, fim, fala em):")

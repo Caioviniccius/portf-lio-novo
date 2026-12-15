@@ -356,20 +356,16 @@ function sceneFarol(ctx, u, IMG) {
     ctx.restore();
   }
 
-  // serviço e preço do site
+  // nome do serviço (sem preço)
   const pa = springU(u, 27.2, SPRING.gentle);
   if (pa > 0) {
     ctx.save(); ctx.globalAlpha = clamp(pa * 1.4);
     ctx.translate(0, (1 - pa) * 50);
-    text(ctx, 'Clareamento de faróis', X0, 1288, font(44, 600, UI), C.muted);
-    const f = font(150, 800, DISPLAY);
-    text(ctx, 'R$ 150', X0 - 4, 1448, f, C.text);
-    const L = layout(ctx, 'R$ 150', f);
-    text(ctx, 'o par', X0 + L.width + 22, 1446, font(44, 600, UI), C.muted);
+    text(ctx, 'Clareamento de faróis', X0, 1310, font(56, 700, UI), C.text);
     ctx.restore();
-    // traço vermelho que cresce sob o preço
+    // traço vermelho que cresce sob o nome
     const lp = E.outCubic(prog(u, 27.6, 28.6));
-    ctx.fillStyle = C.red; ctx.fillRect(X0, 1470, 220 * lp, 8);
+    ctx.fillStyle = C.red; ctx.fillRect(X0, 1342, 220 * lp, 8);
   }
 }
 
