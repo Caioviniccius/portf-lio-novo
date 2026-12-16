@@ -1,0 +1,144 @@
+{
+ "url": "http://localhost:8766/index.html#produtos",
+ "title": "IlumiCar — LEDs, clareamento de faróis e lavagem em Campo Formoso",
+ "description": "LEDs para carro e moto, clareamento de faróis e lavagem simples ou completa em Campo Formoso, BA. Monte seu pedido no site e finalize pelo WhatsApp.",
+ "themeColor": [
+  "#000000"
+ ],
+ "text_colors": [
+  [
+   "#9ba5b2",
+   145
+  ],
+  [
+   "#eef1f5",
+   88
+  ],
+  [
+   "#000000",
+   22
+  ],
+  [
+   "#ffffff",
+   20
+  ],
+  [
+   "#cfe3ff",
+   9
+  ],
+  [
+   "#6f7884",
+   2
+  ],
+  [
+   "#ffb02e",
+   1
+  ]
+ ],
+ "background_colors": [
+  [
+   "#14171c",
+   215
+  ],
+  [
+   "#3b3b3b",
+   14
+  ],
+  [
+   "#d4201a",
+   9
+  ],
+  [
+   "#1f9e55",
+   3
+  ],
+  [
+   "#cfe3ff",
+   2
+  ],
+  [
+   "#bcd7ff",
+   0
+  ],
+  [
+   "#2a3039",
+   0
+  ],
+  [
+   "#eef1f5",
+   0
+  ]
+ ],
+ "font_families": [
+  [
+   "Manrope",
+   240
+  ],
+  [
+   "Saira Condensed",
+   47
+  ]
+ ],
+ "font_weights": [
+  [
+   "Manrope 600",
+   102
+  ],
+  [
+   "Manrope 400",
+   72
+  ],
+  [
+   "Manrope 700",
+   45
+  ],
+  [
+   "Saira Condensed 700",
+   24
+  ],
+  [
+   "Saira Condensed 800",
+   23
+  ],
+  [
+   "Manrope 800",
+   13
+  ],
+  [
+   "Manrope 500",
+   8
+  ]
+ ],
+ "css_vars": {
+  "--black": "#000000",
+  "--asphalt": "#14171c",
+  "--asphalt-2": "#1b1f26",
+  "--line": "#2a3039",
+  "--text": "#eef1f5",
+  "--muted": "#9ba5b2",
+  "--xenon": "#cfe3ff",
+  "--xenon-dim": "rgba(207, 227, 255, 0.14)",
+  "--red": "#d4201a",
+  "--red-hover": "#ea2d26",
+  "--amber": "#ffb02e",
+  "--green-wa": "#1f9e55",
+  "--green-wa-hover": "#24b261",
+  "--font-display": "\"Saira Condensed\", \"Arial Narrow\", sans-serif",
+  "--font-body": "\"Manrope\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "--step--1": "0.875rem",
+  "--step-0": "1rem",
+  "--step-1": "1.25rem",
+  "--step-2": "1.6rem",
+  "--step-3": "clamp(2rem, 6vw, 3rem)",
+  "--step-4": "clamp(2.6rem, 9vw, 5.2rem)",
+  "--gutter": "20px",
+  "--max": "1200px",
+  "--header-h": "64px",
+  "--radius-lg": "18px",
+  "--radius": "12px",
+  "--radius-sm": "8px",
+  "--ease-out": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "--safe-b": "env(safe-area-inset-bottom, 0px)"
+ },
+ "wordmark": null
+}
