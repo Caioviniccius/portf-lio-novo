@@ -40,8 +40,9 @@ As cenas 3D usam WebGL por software (`swangle`); numa máquina com GPU troque pa
 ```bash
 # prévia rápida (meia resolução)
 npx remotion render M2-Master out/previa.mp4 --scale=0.5
-# Instagram 1080×1920 · 60 fps · H.264
-npx remotion render M2-Master out/M2_Instagram_1080x1920.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k
-# 4K 2160×3840 · 60 fps · H.264
-npx remotion render M2-Master out/M2_4K_2160x3840.mp4 --scale=2 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k
+# finais: Instagram 1080×1920 e 4K 2160×3840 (60 fps, H.264 + AAC 320k), em blocos retomáveis
+bash scripts/render_final.sh all     # ou: ig | 4k
 ```
+Saída em `out/final/`: `M2_<formato>_sem_voz.mp4` (oficial) e `M2_<formato>_narracao_guia_NAO_COMERCIAL.mp4` (referência).
+Composições: `M2-Master` (oficial, sem narração) e `M2-Master-NarracaoGuia` (narração-guia, não comercial).
+`remotion.config.ts` fixa `concurrency=1`: com WebGL por software, várias abas corrompem quadros 3D.

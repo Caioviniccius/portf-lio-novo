@@ -15,7 +15,10 @@ fontsReady.then(() => continueRender(h));
 
 export const RemotionRoot: React.FC = () => (
   <>
-  <Composition id="M2-Master" component={Master} durationInFrames={MASTER_DUR} fps={FPS} width={W} height={H} defaultProps={{ audio: true, audioSrc: "audio/mix.wav" }} />
+  {/* Versão oficial: trilha + efeitos 100% originais, sem narração */}
+  <Composition id="M2-Master" component={Master} durationInFrames={MASTER_DUR} fps={FPS} width={W} height={H} defaultProps={{ audio: true, audioSrc: "audio/mix_sem_voz.wav" }} />
+  {/* Referência: narração-guia do ElevenLabs (plano gratuito, SEM licença comercial) */}
+  <Composition id="M2-Master-NarracaoGuia" component={Master} durationInFrames={MASTER_DUR} fps={FPS} width={W} height={H} defaultProps={{ audio: true, audioSrc: "audio/mix.wav" }} />
   <Folder name="Cenas">
     <Composition id="S01-Gancho" component={S01Hook} durationInFrames={S01_DUR} fps={FPS} width={W} height={H} />
     <Composition id="S02-Apresentacao" component={S02Reveal} durationInFrames={S02_DUR} fps={FPS} width={W} height={H} defaultProps={{ carSrc: "higgsfield/car_hero_profile_cut.png" }} />

@@ -48,13 +48,13 @@ export const S03Water: React.FC = () => {
       <ThreeCanvas width={1080} height={1920}>
         <color attach="background" args={["#050505"]} />
         <fog attach="fog" args={["#050505", 9, 20]} />
-        <StudioEnv warm={0.3} />
+        <StudioEnv warm={0.3} hexExtent={2} hexIntensity={1.8} blur={0.03} />
         <CameraRig {...cam} />
         <DirtPaint wipe={wipe} />
         {t < IMPACT ? (
-          <mesh position={[0, interpolate(fall, [0, 1], [6.5, 0.6]), 0]} scale={[0.9, 1.12, 0.9]}>
+          <mesh position={[0, interpolate(fall, [0, 1], [3.6, 0.6]), 0]} scale={[0.9, 1.12, 0.9]}>
             <sphereGeometry args={[0.56, 96, 64]} />
-            <meshPhysicalMaterial color="#fff" transmission={1} roughness={0.02} ior={1.333} thickness={1.5} envMapIntensity={1.6} />
+            <meshPhysicalMaterial color="#cfd3da" transmission={0.55} roughness={0.03} ior={1.333} thickness={1.2} clearcoat={1} clearcoatRoughness={0.02} envMapIntensity={3.2} specularIntensity={1} />
           </mesh>
         ) : (
           <WaterBead radius={0.62} position={[0, 0, 0]} wobble={wob} />

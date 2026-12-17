@@ -7,11 +7,17 @@ import * as THREE from "three";
  * de hexágonos, inspirado na iluminação real do estúdio M2. Gera reflexos "de showroom" em
  * pintura, vidro e metal. Determinístico — calculado uma única vez.
  */
-export const StudioEnv: React.FC<{ warm?: number; hex?: boolean; background?: boolean }> = ({
-  warm = 0.35,
-  hex = true,
-  background = false,
-}) => {
+export const StudioEnv: React.FC<{
+  warm?: number;
+  hex?: boolean;
+  background?: boolean;
+  /** raio da colmeia em células (5 = 11×11) */
+  hexExtent?: number;
+  /** brilho dos anéis hexagonais */
+  hexIntensity?: number;
+  /** desfoque do PMREM (0.015 = nítido) */
+  blur?: number;
+}> = ({ warm = 0.35, hex = true, background = false, hexExtent = 5, hexIntensity = 4, blur = 0.015 }) => {
   const { gl, scene } = useThree();
   useLayoutEffect(() => {
     const pm = new THREE.PMREMGenerator(gl);
@@ -53,17 +59,17 @@ export const StudioEnv: React.FC<{ warm?: number; hex?: boolean; background?: bo
       }
       shape.holes.push(hole);
       const g = new THREE.ShapeGeometry(shape);
-      const mat = mk(white, 4);
+      const mat = mk(white, hexIntensity);
       const w = 1.5 * r, hgt = Math.sqrt(3) * r;
-      for (let q = -5; q <= 5; q++)
-        for (let s = -5; s <= 5; s++) {
+      for (let q = -hexExtent; q <= hexExtent; q++)
+        for (let s = -hexExtent; s <= hexExtent; s++) {
           const m = new THREE.Mesh(g, mat);
           m.position.set(q * w, 7.5, s * hgt + (q % 2 ? hgt / 2 : 0));
           m.rotation.x = Math.PI / 2;
           env.add(m);
         }
     }
-    const rt = pm.fromScene(env, 0.015);
+    const rt = pm.fromScene(env, blur);
     scene.environment = rt.texture;
     if (background) scene.background = rt.texture;
     return () => {
@@ -71,6 +77,6 @@ export const StudioEnv: React.FC<{ warm?: number; hex?: boolean; background?: bo
       rt.dispose();
       pm.dispose();
     };
-  }, [gl, scene, warm, hex, background]);
+  }, [gl, scene, warm, hex, background, hexExtent, hexIntensity, blur]);
   return null;
 };

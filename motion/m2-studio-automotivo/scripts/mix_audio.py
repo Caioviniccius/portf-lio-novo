@@ -1,13 +1,16 @@
 """
 Mixagem final: narração (frases recortadas e posicionadas) + trilha + SFX, com ducking da trilha sob a voz.
-Saída: public/audio/mix.wav (48 kHz estéreo, 35 s).  Uso: python3 scripts/mix_audio.py [narracao.mp3]
+Saídas (48 kHz estéreo, 35 s):
+  python3 scripts/mix_audio.py               → public/audio/mix_sem_voz.wav  (trilha + SFX; 100% original — versão oficial)
+  python3 scripts/mix_audio.py voz [arq.mp3] → public/audio/mix.wav          (com narração)
 Os tempos de origem vêm do alinhamento palavra-a-palavra devolvido pelo ElevenLabs.
 Para trocar a voz-guia pela versão definitiva, gere o mesmo texto, ajuste SRC (início/fim de cada frase) e rode de novo.
 """
 import numpy as np, subprocess, wave, sys, os
 SR = 48000; TOTAL = 35.0
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-NARR = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/audio/narracao/guia_completa.mp3"
+WITH_VO = len(sys.argv) > 1 and sys.argv[1] == "voz"
+NARR = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/audio/narracao/guia_completa.mp3"
 
 def load(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
@@ -43,7 +46,7 @@ def place(buf, x, at, gain=1.0):
     i = int(at * SR); j = min(len(buf), i + len(x))
     buf[i:j] += x[: j - i] * gain
 
-narr = load(NARR)
+narr = load(NARR) if WITH_VO else None
 # (início_origem, fim_origem, posição_no_vídeo, velocidade)   — cenas: S01 0 | S02 4 | S03 8 | S04 13 | S05 19 | S06 25 | S07 29
 SRC = [
     (0.00, 3.40, 0.10, 1.05),   # Seu veículo merece... apenas uma lavagem?
@@ -59,7 +62,7 @@ SRC = [
 ]
 N = int(TOTAL * SR)
 vo = np.zeros((N, 2)); vo_env = np.zeros(N)
-for s, e, at, rate in SRC:
+for s, e, at, rate in (SRC if WITH_VO else []):
     seg = fade(stretch(narr[int(s * SR): int(e * SR)], rate))
     place(vo, seg, at)
     i = int(at * SR); vo_env[i: i + len(seg)] = 1
@@ -97,11 +100,23 @@ EV = [  # (arquivo, tempo em s, ganho)
 for n, at, g in EV:
     place(sfx, S(n), at, g)
 
-mix = music * 0.62 + sfx * 0.55 + vo * 1.0
+mix = (music * 0.62 + sfx * 0.55 + vo * 1.0) if WITH_VO else (music * 0.80 + sfx * 0.60)
 # limitador simples (soft clip) e fade-out final
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 fo = np.clip((TOTAL - np.arange(N) / SR) / 0.5, 0, 1); mix *= fo[:, None]
 os.makedirs(f"{ROOT}/public/audio", exist_ok=True)
-save(f"{ROOT}/public/audio/mix.wav", mix)
-save(f"{ROOT}/audio/mix/so_trilha_sfx.wav", music * 0.62 + sfx * 0.55)
+# normaliza para ~ −14 LUFS integrados (alvo de Reels), com teto de pico
+def lufs(x):
+    import subprocess as sp, tempfile, re
+    with tempfile.TemporaryDirectory() as d:
+        save(f"{d}/x.wav", x, norm=False)
+        o = sp.run(["ffmpeg", "-hide_banner", "-i", f"{d}/x.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1])
+mix = mix / np.max(np.abs(mix)) * 0.93
+g = 10 ** ((-14.0 - lufs(mix)) / 20)
+for _ in range(3):  # ganho → limitador suave (teto −1 dBFS), re-mede
+    mix = mix * g; c = 0.89; mix = c * np.tanh(mix / c); g = 10 ** ((-14.0 - lufs(mix)) / 20)
+out = "mix.wav" if WITH_VO else "mix_sem_voz.wav"
+save(f"{ROOT}/public/audio/{out}", mix, norm=False)
+print("LUFS", round(lufs(mix), 1), "pico", round(20 * np.log10(np.max(np.abs(mix))), 1), "dBFS →", out)
 print("mix ok", N / SR, "s")
