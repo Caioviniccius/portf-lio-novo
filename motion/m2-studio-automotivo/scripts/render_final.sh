@@ -9,7 +9,7 @@ OUT=out/final; mkdir -p "$OUT/blocos"
 WHAT="${1:-all}"
 TOTAL=2100; CHUNK=350
 
-render_set () {  # $1 nome  $2 escala  $3 crf
+render_set () {  # $1 nome  $2 escala  $3 crf (mesmo CRF na conversão final)
   local name=$1 scale=$2 crf=$3 list="$OUT/blocos/${1}.txt"; : > "$list"
   for ((s=0; s<TOTAL; s+=CHUNK)); do
     local e=$((s+CHUNK-1)); local f="$OUT/blocos/${name}_$(printf %04d $s).mp4"
@@ -21,15 +21,13 @@ render_set () {  # $1 nome  $2 escala  $3 crf
     echo "file '$(basename "$f")'" >> "$list"
   done
   ffmpeg -v error -y -f concat -safe 0 -i "$list" -c copy "$OUT/${name}_video.mp4"
-  for mix in sem_voz:mix_sem_voz narracao_guia_NAO_COMERCIAL:mix; do
-    local tag=${mix%%:*} wav=public/audio/${mix##*:}.wav
-    ffmpeg -v error -y -i "$OUT/${name}_video.mp4" -i "$wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart "$OUT/M2_${name}_${tag}.mp4"
-  done
+  # yuv420p faixa TV + as duas versões de áudio (oficial sem voz / narração-guia não comercial)
+  bash scripts/to_yuv420p.sh "$name" "$crf"
   echo "[$(date +%T)] $name pronto"
 }
 
 case "$WHAT" in
-  ig)  render_set Instagram_1080x1920 1 16 ;;
-  4k)  render_set 4K_2160x3840 2 18 ;;
-  all) render_set Instagram_1080x1920 1 16; render_set 4K_2160x3840 2 18 ;;
+  ig)  render_set Instagram_1080x1920 1 15 ;;
+  4k)  render_set 4K_2160x3840 2 16 ;;
+  all) render_set Instagram_1080x1920 1 15; render_set 4K_2160x3840 2 16 ;;
 esac
