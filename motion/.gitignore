@@ -5,3 +5,7 @@ out/
 */assets/shots/
 */audio/*.wav
 */audio/stems/
+# vídeos-fonte dos clientes e quadros extraídos (regenerar com tools/prep_clips.py)
+*/assets/src/*.mp4
+*/assets/clips/
+*/audio/vo/*.wav
