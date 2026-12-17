@@ -15,8 +15,13 @@ src/
   scenes/S01…S07      uma cena por arquivo (duração exportada em S0X_DUR)
 public/brand          logo original (único recurso anexado usado)
 public/fonts          Manrope + Inter (OFL)
+public/higgsfield     imagens geradas no Higgsfield (sem texto/logos) usadas nas cenas 02, 03, 05
+public/audio/mix.wav  mixagem final (trilha + SFX + narração)
+audio/                trilha, SFX e narração separados (stems)
+src/Master.tsx        composição mestre M2-Master (S01→S07, 2100 quadros = 35 s)
+src/generated/        traços de linha do carro e da moto (gerados por scripts/trace_lines.py)
 docs/styleframes      styleframes aprovados/para aprovação
-scripts/              styleframes.sh, contact_sheet.py
+scripts/              styleframes.sh, contact_sheet.py, trace_lines.py, synth_audio.py, mix_audio.py
 ```
 
 ## Comandos
@@ -29,4 +34,14 @@ npx remotion render S01-Gancho out/s01.mp4    # renderizar uma cena
 Neste container de nuvem: `export REMOTION_BROWSER=/opt/pw-browsers/chromium` (sem acesso a remotion.media).
 As cenas 3D usam WebGL por software (`swangle`); numa máquina com GPU troque para `angle` em `remotion.config.ts`.
 
-Render final (depois da aprovação): composição mestre 1080×1920 → `--scale=2` para 2160×3840.
+Áudio, licenças e troca da narração-guia: [`docs/AUDIO.md`](docs/AUDIO.md)
+
+### Renderização
+```bash
+# prévia rápida (meia resolução)
+npx remotion render M2-Master out/previa.mp4 --scale=0.5
+# Instagram 1080×1920 · 60 fps · H.264
+npx remotion render M2-Master out/M2_Instagram_1080x1920.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k
+# 4K 2160×3840 · 60 fps · H.264
+npx remotion render M2-Master out/M2_4K_2160x3840.mp4 --scale=2 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k
+```

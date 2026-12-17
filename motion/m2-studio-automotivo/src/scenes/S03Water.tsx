@@ -4,6 +4,9 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C } from "../config/brand";
 import { COPY } from "../config/copy";
 import { GlassPill } from "../components/Glass";
+import { LineArt, LineDraw } from "../components/CarLine";
+import carLines from "../generated/carLines.json";
+import motoLines from "../generated/motoLines.json";
 import { FilmFinish } from "../components/Surfaces";
 import { Label, Word } from "../components/Type";
 import { CameraRig } from "../components/three/CameraRig";
@@ -76,7 +79,11 @@ export const S03Water: React.FC = () => {
         />
       ) : null}
       {/* tipografia integrada */}
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 40, marginBottom: 22, opacity: prog(t, IMPACT + 6, 20) }}>
+          <LineDraw art={carLines as LineArt} p={prog(t, IMPACT + 6, 60, EASE_IN_OUT)} width={230} innerOpacity={0.35} />
+          <LineDraw art={motoLines as LineArt} p={prog(t, IMPACT + 14, 60, EASE_IN_OUT)} width={124} innerOpacity={0.35} />
+        </div>
         <div style={{ opacity: prog(t, IMPACT + 10, 30), marginBottom: 26 }}>
           <Label>{COPY.s03.sub}</Label>
         </div>

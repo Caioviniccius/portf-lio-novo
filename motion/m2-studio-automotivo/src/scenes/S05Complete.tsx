@@ -20,7 +20,9 @@ const ICONS = [IconAir, IconSeat, IconEngine, IconLight];
 const ANG = [-135, -45, 45, 135].map((d) => (d * Math.PI) / 180);
 const CX = 540, CY = 900, RV = 330, RR = 410;
 
-export const S05Complete: React.FC<{ assets?: (string | null)[] }> = ({ assets = [null, null, null, null] }) => {
+const DEFAULT_ASSETS = ["higgsfield/interior_clean.jpg", "higgsfield/seat_leather_macro.jpg", "higgsfield/engine_bay_clean.jpg", "higgsfield/headlight_macro.jpg"];
+
+export const S05Complete: React.FC<{ assets?: (string | null)[] }> = ({ assets = DEFAULT_ASSETS }) => {
   const t = useCurrentFrame();
   const items = COPY.s05.items;
   const active = Math.max(0, Math.min(3, Math.floor((t - FIRST) / STEP)));
@@ -57,7 +59,7 @@ export const S05Complete: React.FC<{ assets?: (string | null)[] }> = ({ assets =
             }}
           >
             {assets[i] ? (
-              <Img src={staticFile(assets[i]!)} style={{ width: "120%", height: "120%", objectFit: "cover", marginLeft: "-10%", marginTop: `${-10 + parallax * 0.02}%`, scale: String(1.08 - iris * 0.08) }} />
+              <Img src={staticFile(assets[i]!)} style={{ width: "120%", height: "120%", objectFit: "cover", marginLeft: "-10%", marginTop: `${-10 + parallax * 0.02}%`, scale: String(1.1 - iris * 0.08), filter: `brightness(${0.75 + iris * 0.25})` }} />
             ) : (
               <div style={{ width: "100%", height: "100%", background: `radial-gradient(circle at ${40 + i * 6}% 35%, #2a2418 0%, #121212 55%, #070707 100%)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22 }}>
                 <div style={{ color: C.gold, opacity: 0.9, transform: `scale(${1.08 - iris * 0.08}) translateY(${-parallax * 0.2}px)` }}>
@@ -69,6 +71,20 @@ export const S05Complete: React.FC<{ assets?: (string | null)[] }> = ({ assets =
           </div>
         );
       })}
+      {/* lente: vinheta interna + reflexo de vidro sobre a foto */}
+      <div
+        style={{
+          position: "absolute",
+          left: CX - RV,
+          top: CY - RV,
+          width: RV * 2,
+          height: RV * 2,
+          borderRadius: "50%",
+          opacity: uiIn,
+          boxShadow: "inset 0 0 90px 30px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(255,255,255,0.08)",
+          background: "linear-gradient(155deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 38%, rgba(0,0,0,0) 62%, rgba(212,175,55,0.10) 100%)",
+        }}
+      />
       {/* aro de vidro do visor */}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <defs>

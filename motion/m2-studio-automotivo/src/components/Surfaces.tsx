@@ -92,3 +92,15 @@ export const FilmFinish: React.FC<{ grain?: number; vignette?: number }> = ({ gr
     </AbsoluteFill>
   );
 };
+
+/** Saída de cena: desfoque + escurecimento progressivo da imagem inteira (0→1). */
+export const DiveOut: React.FC<{ p: number; color?: string }> = ({ p, color = "10,10,10" }) =>
+  p > 0 ? (
+    <AbsoluteFill style={{ backdropFilter: `blur(${p * 16}px)`, background: `rgba(${color},${p})`, pointerEvents: "none" }} />
+  ) : null;
+
+/** Entrada de cena: vem do preto, focando. */
+export const FocusIn: React.FC<{ p: number; color?: string }> = ({ p, color = "10,10,10" }) =>
+  p < 1 ? (
+    <AbsoluteFill style={{ backdropFilter: `blur(${(1 - p) * 16}px)`, background: `rgba(${color},${1 - p})`, pointerEvents: "none" }} />
+  ) : null;

@@ -8,3 +8,6 @@ out
 
 # Referências de terceiros e vídeos originais (não versionar)
 references/
+
+# originais em alta do Higgsfield (ficam na biblioteca Higgsfield; versões usadas estão em public/higgsfield)
+assets/higgsfield-originais/

@@ -3,9 +3,10 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C } from "../config/brand";
 import { COPY } from "../config/copy";
-import { CarLine } from "../components/CarLine";
+import { LineArt, LineDraw } from "../components/CarLine";
+import carLines from "../generated/carLines.json";
 import { GlassPill } from "../components/Glass";
-import { FilmFinish, InkBackground } from "../components/Surfaces";
+import { DiveOut, FilmFinish, InkBackground } from "../components/Surfaces";
 import { Label } from "../components/Type";
 import { CameraRig } from "../components/three/CameraRig";
 import { GlyphKind, Medallion } from "../components/three/Glyphs";
@@ -22,7 +23,10 @@ export const S02_DUR = 240;
 const CAM = { position: [0, 2.4, 11] as [number, number, number], target: [0, 0.2, 0] as [number, number, number], fov: 34 };
 const KINDS: GlyphKind[] = ["drop", "sparkle", "shield"];
 
-export const S02Reveal: React.FC<{ carSrc?: string | null }> = ({ carSrc = null }) => {
+const CAR_W = 1000;
+const CAR_H = Math.round((CAR_W * 762) / 2632);
+
+export const S02Reveal: React.FC<{ carSrc?: string }> = ({ carSrc = "higgsfield/car_hero_profile_cut.png" }) => {
   const t = useCurrentFrame();
   const draw = prog(t, 0, 80, EASE_IN_OUT);
   const fill = prog(t, 60, 70, EASE_IN_OUT);
@@ -36,6 +40,11 @@ export const S02Reveal: React.FC<{ carSrc?: string | null }> = ({ carSrc = null 
     return { k, i, a, pos, scr: project(pos) };
   });
   const carY = 1010;
+  const drift = interpolate(t, [0, S02_DUR], [-24, 24]);
+  const push = interpolate(t, [0, S02_DUR], [0.98, 1.04]);
+  const gleam = prog(t, 120, 70, EASE_IN_OUT);
+  // saída: tudo desfoca e escurece, a gota (Cuidado) segue para a próxima cena
+  const exit = prog(t, S02_DUR - 26, 26, EASE_IN_OUT);
   return (
     <AbsoluteFill style={{ background: C.ink, overflow: "hidden" }}>
       <InkBackground glow={0.9} glowY={52} ribbon={0.6} />
@@ -49,54 +58,56 @@ export const S02Reveal: React.FC<{ carSrc?: string | null }> = ({ carSrc = null 
           <StudioEnv warm={0.5} />
           <CameraRig {...CAM} />
           {items.filter((it) => it.pos[2] < 0).map((it) => (
-            <Medallion key={it.k} kind={it.k} position={it.pos} rotY={-it.a * 0.35} scale={0.36} glyphTilt={Math.sin(t * 0.03 + it.i) * 0.4} />
+            <Medallion key={it.k} kind={it.k} position={it.pos} rotY={-it.a * 0.35} scale={0.36 * orbitIn} glyphTilt={Math.sin(t * 0.03 + it.i) * 0.4} />
           ))}
         </ThreeCanvas>
       </AbsoluteFill>
-      {/* carro: traço + preenchimento */}
-      <AbsoluteFill style={{ alignItems: "center", top: carY - 175 }}>
-        <div style={{ position: "relative", width: 960, height: 346 }}>
+      {/* carro: traço de ouro → foto revelada por varredura de luz, com reflexo no piso */}
+      <AbsoluteFill style={{ alignItems: "center", top: carY - CAR_H / 2 }}>
+        <div style={{ position: "relative", width: CAR_W, height: CAR_H, transform: `translateX(${drift}px) scale(${push})` }}>
+          {/* sombra de contato */}
+          <div style={{ position: "absolute", left: 80, right: 80, top: CAR_H - 34, height: 60, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(0,0,0,0.9), rgba(0,0,0,0))", opacity: fill }} />
           {/* reflexo no piso */}
-          <div style={{ position: "absolute", left: 60, right: 60, top: 300, height: 70, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(212,175,55,0.35), rgba(0,0,0,0))", filter: "blur(18px)", opacity: fill }} />
-          {carSrc ? (
-            <Img
-              src={staticFile(carSrc)}
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                objectFit: "contain",
-                clipPath: `inset(0 ${100 - fill * 100}% 0 0)`,
-              }}
-            />
-          ) : (
-            // placeholder do recurso Higgsfield: silhueta preenchida com reflexo de estúdio
-            <svg viewBox="0 0 1000 360" width={960} height={346} style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - fill * 100}% 0 0)` }}>
-              <defs>
-                <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#3a3a3e" />
-                  <stop offset="0.35" stopColor="#0d0d0e" />
-                  <stop offset="0.55" stopColor="#1c1c1f" />
-                  <stop offset="1" stopColor="#050505" />
-                </linearGradient>
-              </defs>
-              <path d="M 40 250 C 35 215 45 190 80 180 L 210 168 C 260 160 300 110 360 95 C 430 78 540 76 600 90 C 650 100 700 140 740 158 C 820 168 900 175 945 190 C 965 200 970 225 960 250 L 870 258 A 75 75 0 0 0 720 258 L 300 258 A 75 75 0 0 0 150 258 Z" fill="url(#body)" />
-              <path d="M 380 110 C 430 94 530 92 588 102 C 622 110 655 134 684 152 L 372 158 Z" fill="#050506" />
-              <circle cx="795" cy="262" r="62" fill="#070707" stroke="#2b2b2b" strokeWidth="3" />
-              <circle cx="225" cy="262" r="62" fill="#070707" stroke="#2b2b2b" strokeWidth="3" />
-            </svg>
-          )}
-          <CarLine p={draw} width={960} glow={interpolate(fill, [0, 1], [1, 0.45])} style={{ position: "absolute", inset: 0 }} />
+          <Img
+            src={staticFile(carSrc)}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: CAR_H - 6,
+              width: CAR_W,
+              height: CAR_H,
+              transform: "scaleY(-1)",
+              opacity: 0.22 * fill,
+              WebkitMaskImage: "linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,1) 100%)",
+              maskImage: "linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,1) 100%)",
+              clipPath: `inset(0 ${100 - fill * 100}% 0 0)`,
+            }}
+          />
+          <Img src={staticFile(carSrc)} style={{ position: "absolute", inset: 0, width: CAR_W, height: CAR_H, clipPath: `inset(0 ${100 - fill * 100}% 0 0)` }} />
+          {/* brilho especular que percorre a lataria depois da revelação */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              WebkitMaskImage: `url(${staticFile(carSrc)})`,
+              maskImage: `url(${staticFile(carSrc)})`,
+              WebkitMaskSize: "100% 100%",
+              maskSize: "100% 100%",
+              background: `linear-gradient(100deg, rgba(255,255,255,0) ${gleam * 140 - 30}%, rgba(255,244,214,0.55) ${gleam * 140 - 20}%, rgba(255,255,255,0) ${gleam * 140 - 10}%)`,
+              mixBlendMode: "screen",
+            }}
+          />
+          <LineDraw art={carLines as LineArt} p={draw} width={CAR_W} glow={interpolate(fill, [0, 1], [1, 0.0])} style={{ position: "absolute", inset: 0 }} />
           {/* varredura de luz que acompanha a máscara */}
           <div
             style={{
               position: "absolute",
-              top: -40,
-              bottom: -40,
+              top: -60,
+              bottom: -60,
               left: `${fill * 100}%`,
-              width: 6,
+              width: 4,
               background: `linear-gradient(180deg, rgba(242,220,147,0), ${C.goldLight}, rgba(242,220,147,0))`,
-              boxShadow: "0 0 40px 10px rgba(212,175,55,0.45)",
+              boxShadow: "0 0 50px 14px rgba(212,175,55,0.45)",
               opacity: fill > 0.01 && fill < 0.99 ? 1 : 0,
             }}
           />
@@ -108,7 +119,7 @@ export const S02Reveal: React.FC<{ carSrc?: string | null }> = ({ carSrc = null 
           <StudioEnv warm={0.5} />
           <CameraRig {...CAM} />
           {items.filter((it) => it.pos[2] >= 0).map((it) => (
-            <Medallion key={it.k} kind={it.k} position={it.pos} rotY={-it.a * 0.35} scale={0.36} glyphTilt={Math.sin(t * 0.03 + it.i) * 0.4} />
+            <Medallion key={it.k} kind={it.k} position={it.pos} rotY={-it.a * 0.35} scale={0.36 * orbitIn} glyphTilt={Math.sin(t * 0.03 + it.i) * 0.4} />
           ))}
         </ThreeCanvas>
       </AbsoluteFill>
@@ -131,6 +142,7 @@ export const S02Reveal: React.FC<{ carSrc?: string | null }> = ({ carSrc = null 
           </div>
         );
       })}
+      <DiveOut p={exit} />
       <FilmFinish />
     </AbsoluteFill>
   );

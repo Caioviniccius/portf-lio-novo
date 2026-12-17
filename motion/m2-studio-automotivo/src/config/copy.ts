@@ -34,7 +34,7 @@ export const COPY = {
   },
   s07: {
     cta: "Agende seu horário",
-    whatsapp: "(74) 98851-1001", // A CONFIRMAR — a arte de serviços mostra (74) 8851-1001
+    whatsapp: "(74) 8851-1001", // confirmado pelo cliente
     instagram: "@m2.studioautomotivo",
     city: "Campo Formoso – BA",
   },
